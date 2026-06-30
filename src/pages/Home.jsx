@@ -28,8 +28,17 @@ function Hero() {
 
   return (
     <section ref={ref} style={{ position:"relative", minHeight:"calc(100vh - 120px)", maxHeight:960, background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", display:"flex", alignItems:"center", overflow:"hidden" }} className="anim-grad-bg">
+      {/* blurred copy fills the section edge-to-edge (CSS-blurred backdrop, no empty bands) */}
+      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/c_fill,g_auto,ar_2:1/w_1200/q_auto,f_auto/v1782841402/hero1_szh1ki.jpg" alt="" aria-hidden="true" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", filter:"blur(28px)", transform:"scale(1.1)", zIndex:0 }} />
+
+      {/* sharp copy shows the full image on top — scaled up so it reads wider (overflow is clipped by the section) */}
+      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/w_3072/q_auto,f_auto/v1782841402/hero1_szh1ki.jpg" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"contain", objectPosition:"center", transform:"scale(1.4)", zIndex:0 }} />
+
+      {/* darkening overlay — stronger on the left where the copy sits, fading lighter to the right */}
+      <div style={{ position:"absolute", inset:0, background:`linear-gradient(90deg,rgba(10,30,66,.7) 0%,rgba(10,30,66,.45) 40%,rgba(10,30,66,.15) 100%)`, zIndex:0 }} />
+
       {/* drifting brand gradient overlay */}
-      <div className="anim-float-slow" style={{ position:"absolute", inset:0, animation:"gradientDrift 18s ease infinite", background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", zIndex:0 }} />
+      <div className="anim-float-slow" style={{ position:"absolute", inset:0, animation:"gradientDrift 18s ease infinite", background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", opacity:.15, mixBlendMode:"multiply", zIndex:0 }} />
 
       {/* floating gold glow orbs */}
       <div className="anim-float" style={{ position:"absolute", top:"-10%", right:"8%", width:420, height:420, borderRadius:"50%", background:"radial-gradient(circle,rgba(187,139,28,.18),transparent 70%)", filter:"blur(8px)", zIndex:0 }} />
