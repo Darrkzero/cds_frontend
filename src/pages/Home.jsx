@@ -34,8 +34,8 @@ function Hero() {
       {/* sharp copy shows the full image on top — scaled up so it reads wider (overflow is clipped by the section) */}
       <img src="https://res.cloudinary.com/fgf58lgk/image/upload/w_3072/q_auto,f_auto/v1782841402/hero1_szh1ki.jpg" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"contain", objectPosition:"center", transform:"scale(1.4)", zIndex:0 }} />
 
-      {/* darkening overlay — stronger on the left where the copy sits, fading lighter to the right */}
-      <div style={{ position:"absolute", inset:0, background:`linear-gradient(90deg,rgba(10,30,66,.7) 0%,rgba(10,30,66,.45) 40%,rgba(10,30,66,.15) 100%)`, zIndex:0 }} />
+      {/* darkening overlay — light, even tint with a soft top vignette so copy stays legible without hiding the photo */}
+      <div style={{ position:"absolute", inset:0, background:`linear-gradient(180deg,rgba(10,30,66,.4) 0%,rgba(10,30,66,.22) 45%,rgba(10,30,66,.32) 100%),rgba(10,30,66,.12)`, zIndex:0 }} />
 
       {/* drifting brand gradient overlay */}
       <div className="anim-float-slow" style={{ position:"absolute", inset:0, animation:"gradientDrift 18s ease infinite", background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", opacity:.15, mixBlendMode:"multiply", zIndex:0 }} />
