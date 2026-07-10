@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useInView, useCounter, useTypewriter, useTilt } from "../hooks/useAnimations";
+import { useInView, useStaggerInView, useCounter, useTypewriter, useTilt } from "../hooks/useAnimations";
 import { BLUE, BLUE_L, BLUE_D, BLUE_DD, GOLD, GOLD_L, GOLD_P, WHITE, G50, G100, G400, G600, HEADING, BODY } from "../constants/theme";
 import logo from "../assets/logo.jpeg";
 
@@ -108,32 +108,60 @@ function PillarImg({ src, alt, color }) {
   return <img src={src} alt={alt} onError={() => setErr(true)} style={{ width:"100%", height:180, objectFit:"cover", display:"block" }} />;
 }
 
+function PillarCard({ p, style }) {
+  const [hov, setHov] = useState(false);
+  return (
+    // Outer element owns the one-time scroll reveal (slow blur→sharp fade-up).
+    <Link to="/pillars" style={{ ...style, display: "block", textDecoration: "none" }}>
+      {/* Inner wrapper owns the hover interaction with its own snappy easing,
+          so the lift never inherits the reveal's slow, staggered timing. */}
+      <div
+        onMouseEnter={() => setHov(true)}
+        onMouseLeave={() => setHov(false)}
+        style={{
+          background: WHITE, borderRadius: 16,
+          border: `1px solid ${hov ? p.c : G100}`,
+          position: "relative", overflow: "hidden",
+          boxShadow: hov ? "0 22px 60px rgba(10,30,66,.14)" : "0 2px 8px rgba(0,0,0,.04)",
+          transform: hov ? "translateY(-8px)" : "translateY(0)",
+          transition: "transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s cubic-bezier(.16,1,.3,1), border-color .45s cubic-bezier(.16,1,.3,1)",
+        }}
+      >
+        <div style={{ position: "relative", overflow: "hidden" }}>
+          <div style={{ transform: hov ? "scale(1.05)" : "scale(1)", transition: "transform .7s cubic-bezier(.16,1,.3,1)" }}>
+            <PillarImg src={p.img} alt={p.title} color={p.c} />
+          </div>
+          {/* gradient wash that fades in on hover */}
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg,transparent 55%,${p.c}22)`, opacity: hov ? 1 : 0, transition: "opacity .45s ease", pointerEvents: "none" }} />
+          {/* accent bar grows from left on hover */}
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg,${p.c},${GOLD})`, transform: hov ? "scaleX(1)" : "scaleX(.35)", transformOrigin: "left", transition: "transform .5s cubic-bezier(.16,1,.3,1)" }} />
+        </div>
+        <div style={{ padding: "28px 28px 32px" }}>
+          <h3 style={{ fontFamily: HEADING, fontSize: 20, color: hov ? p.c : BLUE, marginBottom: 10, transition: "color .35s ease" }}>{p.title}</h3>
+          <p style={{ fontFamily: BODY, fontSize: 14, color: G600, lineHeight: 1.7, marginBottom: 16 }}>{p.desc}</p>
+          <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: p.c, letterSpacing: .5, display: "inline-flex", alignItems: "center", gap: 6 }}>
+            Learn more
+            <span style={{ display: "inline-block", transform: hov ? "translateX(5px)" : "translateX(0)", transition: "transform .35s cubic-bezier(.16,1,.3,1)" }}>→</span>
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 function PillarsSection() {
-  const [ref, iv] = useInView();
+  const [ref, , reveal] = useStaggerInView();
   return (
     <section style={{ background:G50, padding:"100px 40px" }}>
       <div ref={ref} style={{ maxWidth:1400, margin:"0 auto" }}>
         <div style={{ textAlign:"center", marginBottom:64 }}>
-          <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR SIX PILLARS</span>
-          <h2 style={{ fontFamily:HEADING, fontSize:"clamp(28px,3.5vw,42px)", color:BLUE, marginTop:12, marginBottom:16 }}>Six pillars. <span style={{ color:GOLD }}>One purpose.</span></h2>
-          <p style={{ fontFamily:BODY, fontSize:16, color:G600, maxWidth:540, margin:"0 auto" }}>Everything your child needs to become who they were made to be.</p>
+          <span style={{ ...reveal(0), display:"inline-block", fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR SIX PILLARS</span>
+          <h2 style={{ ...reveal(1), fontFamily:HEADING, fontSize:"clamp(28px,3.5vw,42px)", color:BLUE, marginTop:12, marginBottom:16 }}>Six pillars. <span style={{ color:GOLD }}>One purpose.</span></h2>
+          <p style={{ ...reveal(2), fontFamily:BODY, fontSize:16, color:G600, maxWidth:540, margin:"0 auto" }}>Everything your child needs to become who they were made to be.</p>
         </div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))", gap:24 }} className="pGrid">
           {pillarsData.map((p,i) => (
-            <Link key={i} to="/pillars" style={{ background:WHITE, borderRadius:16, border:`1px solid ${G100}`, transition:"all .35s", cursor:"pointer", opacity:iv?1:0, transform:iv?"translateY(0)":"translateY(30px)", transitionDelay:`${i*.1}s`, position:"relative", overflow:"hidden", textDecoration:"none", display:"block", boxShadow:"0 2px 8px rgba(0,0,0,.04)" }}
-              onMouseEnter={e => { e.currentTarget.style.transform="translateY(-6px)"; e.currentTarget.style.boxShadow=`0 16px 48px rgba(0,0,0,.1)`; e.currentTarget.style.borderColor=p.c; }}
-              onMouseLeave={e => { e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.boxShadow="0 2px 8px rgba(0,0,0,.04)"; e.currentTarget.style.borderColor=G100; }}
-            >
-              <div style={{ position:"relative", overflow:"hidden" }}>
-                <PillarImg src={p.img} alt={p.title} color={p.c} />
-                <div style={{ position:"absolute", bottom:0, left:0, right:0, height:4, background:`linear-gradient(90deg,${p.c},${GOLD})` }} />
-              </div>
-              <div style={{ padding:"28px 28px 32px" }}>
-                <h3 style={{ fontFamily:HEADING, fontSize:20, color:BLUE, marginBottom:10 }}>{p.title}</h3>
-                <p style={{ fontFamily:BODY, fontSize:14, color:G600, lineHeight:1.7, marginBottom:16 }}>{p.desc}</p>
-                <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:p.c, letterSpacing:.5 }}>Learn more →</span>
-              </div>
-            </Link>
+            <PillarCard key={i} p={p} style={reveal(i + 3)} />
           ))}
         </div>
       </div>
@@ -259,37 +287,6 @@ function HowWeTeach() {
   );
 }
 
-const milestones = [
-  { year: "JSS1–2", label: "Leadership Foundations", desc: "Study 54 global leaders. Weekly Friday sessions. Servant leadership and presentation confidence built over two full years." },
-  { year: "JSS3", label: "Real Micro-Business", desc: "Launch a real micro-business with real customers. 3-week fieldwork in Port Harcourt businesses. Real money. Real decisions." },
-  { year: "SS2", label: "Professional Internship", desc: "3-week professional internship placement in a Port Harcourt business or organisation. Not work experience — real responsibility." },
-  { year: "SS3", label: "Capstone Defence", desc: "Publicly defend a Capstone Project before an external panel of business leaders. A graduation requirement, not an option." },
-];
-
-function MilestoneCard({ m, i, iv }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <div
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{
-        background: hov ? BLUE : G50,
-        borderRadius: 20, padding: "36px 32px",
-        border: `1px solid ${hov ? BLUE : G100}`,
-        position: "relative", overflow: "hidden",
-        opacity: iv ? 1 : 0,
-        transform: iv ? (hov ? "translateY(-6px)" : "translateY(0)") : "translateY(30px)",
-        boxShadow: hov ? "0 20px 60px rgba(26,35,90,.18)" : "0 2px 8px rgba(0,0,0,.04)",
-        transition: `all .45s cubic-bezier(.16,1,.3,1) ${i * .1}s`,
-        cursor: "default",
-      }}>
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg,${GOLD},${BLUE})`, transform: hov ? "scaleX(1)" : "scaleX(.4)", transformOrigin: "left", transition: "transform .4s ease" }} />
-      <div style={{ fontFamily: BODY, fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>{m.year}</div>
-      <h3 style={{ fontFamily: HEADING, fontSize: 22, color: hov ? WHITE : BLUE, marginBottom: 14, transition: "color .3s" }}>{m.label}</h3>
-      <p style={{ fontFamily: BODY, fontSize: 16, color: hov ? "rgba(255,255,255,.8)" : G600, lineHeight: 1.75, transition: "color .3s" }}>{m.desc}</p>
-    </div>
-  );
-}
-
 function LeadershipEnterprise() {
   const [ref, iv] = useInView(0.1);
   const [imgErr, setImgErr] = useState(false);
@@ -313,10 +310,6 @@ function LeadershipEnterprise() {
             <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Leadership session / enterprise photo</div>
             <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/leadership-banner.jpg</div>
           </div>
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 24, marginBottom: 48 }}>
-          {milestones.map((m, i) => <MilestoneCard key={i} m={m} i={i} iv={iv} />)}
         </div>
 
         <div style={{ background: `linear-gradient(135deg,${BLUE},${BLUE_D})`, borderRadius: 20, padding: "44px 52px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 24, position: "relative", overflow: "hidden" }}>
