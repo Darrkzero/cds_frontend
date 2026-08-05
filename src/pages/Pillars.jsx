@@ -7,7 +7,7 @@ import CtaStrip from "../components/CtaStrip";
 const pillarsContent = [
   {
     num: "01",
-    img: "/pillars/pillar-academic.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785844084/ChatGPT_Image_Aug_4_2026_12_18_20_PM_t06eau.png",
     color: "#2563eb",
     title: "ACADEMIC EXCELLENCE",
     subtitle: "Your child will understand. Not just pass.",
@@ -16,7 +16,7 @@ const pillarsContent = [
   },
   {
     num: "02",
-    img: "/pillars/pillar-christian.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785848762/ChatGPT_Image_Aug_4_2026_02_03_53_PM_e1chc7.png",
     color: "#7c3aed",
     title: "CHRISTIAN VALUE",
     subtitle: "The foundation before everything else.",
@@ -25,7 +25,8 @@ const pillarsContent = [
   },
   {
     num: "03",
-    img: "/pillars/pillar-digital.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png",
+    imgPosition: "75% 15%",
     color: "#0891b2",
     title: "DIGITAL & TECHNOLOGY",
     subtitle: "The world runs on technology. Your child will too.",
@@ -34,7 +35,7 @@ const pillarsContent = [
   },
   {
     num: "04",
-    img: "/pillars/pillar-creative.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656380/ChatGPT_Image_Aug_1_2026_02_43_36_PM_fdvbka.png",
     color: "#c2410c",
     title: "CREATIVE & VOCATIONAL",
     subtitle: "Real skill. Real hands. Real results.",
@@ -43,16 +44,16 @@ const pillarsContent = [
   },
   {
     num: "05",
-    img: "/pillars/pillar-enterprise.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785868209/ChatGPT_Image_Aug_4_2026_07_26_26_PM_xangh4.png",
     color: "#16a34a",
     title: "ENTERPRISE",
-    subtitle: "They will not just learn about business. They will run one.",
-    body: "From JSS3, every student operates a real micro-business — real customers, real money, real decisions. They study economies. They pitch ideas. They fail, adjust, and try again.",
-    detail: "Enterprise at this school is not a theory. It is a practice that runs across six years and ends with a public defence before a panel of business leaders.",
+    subtitle: "Real ideas. Real practice. Real confidence.",
+    body: "From JSS3, every student takes part in a hands-on enterprise programme — developing a simple business idea, learning basic money and budgeting skills, and pitching their ideas to their classmates and teachers. They learn to plan, adjust, and try again.",
+    detail: "Enterprise at this school is not a theory class. It is a skill built over six years — so that by graduation, every student can think like a problem-solver and speak with confidence about their ideas.",
   },
   {
     num: "06",
-    img: "/pillars/pillar-leadership.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_04_32_50_PM_wu8phm.png",
     color: "#BB8B1C",
     title: "LEADERSHIP & CHARACTER",
     subtitle: "We are not just raising students. We are raising leaders.",
@@ -81,7 +82,7 @@ function PillarCard({ p, index }) {
 
   const imagePanel = (
     <div style={{ position: "relative", minHeight: 500, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1) .15s" }}>
-      {!imgErr && <img src={p.img} alt={p.title} onError={() => setImgErr(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
+      {!imgErr && <img src={p.img} alt={p.title} onError={() => setImgErr(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: p.imgPosition || "center", display: "block" }} />}
       {imgErr && (
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}` }}>
           <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>{p.title}</div>

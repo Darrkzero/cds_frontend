@@ -11,7 +11,7 @@ function HeroImg() {
       <div style={{ width:80, height:80, borderRadius:"50%", background:"rgba(255,255,255,.08)" }} />
     </div>
   );
-  return <img src="/school/hero.jpg" alt="Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", height:"100%", minHeight:480, objectFit:"cover", objectPosition:"center", borderRadius:20, display:"block" }} />;
+  return <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png" alt="Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", height:"100%", minHeight:480, objectFit:"cover", objectPosition:"center", borderRadius:20, display:"block" }} />;
 }
 
 function Hero() {
@@ -28,14 +28,10 @@ function Hero() {
 
   return (
     <section ref={ref} style={{ position:"relative", minHeight:"calc(100vh - 120px)", maxHeight:960, background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", display:"flex", alignItems:"center", overflow:"hidden" }} className="anim-grad-bg">
-      {/* blurred copy fills the section edge-to-edge (CSS-blurred backdrop, no empty bands) */}
-      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/c_fill,g_auto,ar_2:1/w_1200/q_auto,f_auto/v1782841402/hero1_szh1ki.jpg" alt="" aria-hidden="true" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", filter:"blur(28px)", transform:"scale(1.1)", zIndex:0 }} />
-
-      {/* sharp copy shows the full image on top — scaled up so it reads wider (overflow is clipped by the section) */}
-      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/w_3072/q_auto,f_auto/v1782841402/hero1_szh1ki.jpg" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"contain", objectPosition:"center", transform:"scale(1.4)", zIndex:0 }} />
+      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", zIndex:0 }} />
 
       {/* darkening overlay — light, even tint with a soft top vignette so copy stays legible without hiding the photo */}
-      <div style={{ position:"absolute", inset:0, background:`linear-gradient(180deg,rgba(10,30,66,.4) 0%,rgba(10,30,66,.22) 45%,rgba(10,30,66,.32) 100%),rgba(10,30,66,.12)`, zIndex:0 }} />
+      <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(7,16,48,.66) 0%,rgba(7,16,48,.50) 38%,rgba(7,16,48,.12) 68%,rgba(255,255,255,.05) 100%)", zIndex:1 }} />
 
       {/* drifting brand gradient overlay */}
       <div className="anim-float-slow" style={{ position:"absolute", inset:0, animation:"gradientDrift 18s ease infinite", background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", opacity:.15, mixBlendMode:"multiply", zIndex:0 }} />
@@ -56,6 +52,7 @@ function Hero() {
 
         {/* Left — copy */}
         <div>
+          <span style={{ ...reveal(0), display:"block", fontFamily:BODY, fontSize:13, fontWeight:800, color:"#F2A11A", letterSpacing:4, textTransform:"uppercase", marginBottom:28 }}>WELCOME TO CREATORS DIGITECH SCHOOL</span>
 
           <h1 style={{ ...reveal(.1), fontFamily:HEADING, fontSize:"clamp(34px,4vw,52px)", fontWeight:700, color:WHITE, lineHeight:1.15, marginBottom:24 }}>
             A nurturing, innovative <span className="shimmer-text" style={{ display:"block" }}>Christian school</span>
@@ -65,7 +62,7 @@ function Hero() {
             </span>
           </h1>
 
-          <p style={{ ...reveal(.25), fontFamily:BODY, fontSize:17, color:"rgba(255,255,255,.7)", lineHeight:1.7, marginBottom:40, maxWidth:540 }}>Cambridge-informed academics, compulsory coding, real skill-building, and a 6-year Leadership & Enterprise programme — in the heart of Port Harcourt.</p>
+          <p style={{ ...reveal(.25), fontFamily:BODY, fontSize:17, fontWeight:700, color:"rgba(255,255,255,.96)", lineHeight:1.7, marginBottom:40, maxWidth:540 }}>Cambridge-informed academics, compulsory coding, real skill-building, and a 6-year Leadership & Enterprise programme — in the heart of Port Harcourt.</p>
 
           <div style={{ ...reveal(.4), display:"flex", gap:16, flexWrap:"wrap" }}>
             <Link to="/admissions" className="btn-shine lift" style={{ fontFamily:BODY, fontWeight:700, fontSize:14, background:GOLD, color:WHITE, padding:"16px 36px", borderRadius:8, textDecoration:"none", letterSpacing:.5, border:`2px solid ${GOLD}`, boxShadow:"0 8px 24px rgba(187,139,28,.35)" }}>Apply for Admission →</Link>
@@ -90,22 +87,22 @@ function Hero() {
 }
 
 const pillarsData = [
-  { img:"/pillars/pillar-academic.jpg",  title:"Academic Excellence",    desc:"Cambridge-informed delivery. Understanding over memorisation. Every lesson ends with proof of learning.", c:"#2563eb" },
-  { img:"/pillars/pillar-christian.jpg", title:"Christian Value",         desc:"Christian character, daily devotion, and ethical leadership — the foundation of everything we build.", c:"#7c3aed" },
-  { img:"/pillars/pillar-digital.jpg",   title:"Digital & Tech",          desc:"Compulsory coding, electronics, robotics, and Mandarin. Chinese mastery delivery — no shortcuts.", c:"#0891b2" },
-  { img:"/pillars/pillar-creative.jpg",  title:"Creative & Vocational",   desc:"Furniture or Fashion Design. Real products built with real hands. Technique mastered before creativity.", c:"#c2410c" },
-  { img:"/pillars/pillar-enterprise.jpg",title:"Enterprise",              desc:"A real micro-business from JSS3. Technovation methodology. Students create value, not just consume it.", c:"#16a34a" },
-  { img:"/pillars/pillar-leadership.jpg",title:"Leadership & Character",  desc:"Servant leadership, presentation confidence, and community responsibility — formed over six years.", c:GOLD },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785844084/ChatGPT_Image_Aug_4_2026_12_18_20_PM_t06eau.png",  title:"Academic Excellence",    desc:"Cambridge-informed delivery. Understanding over memorisation. Every lesson ends with proof of learning.", c:"#2563eb" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785848762/ChatGPT_Image_Aug_4_2026_02_03_53_PM_e1chc7.png", title:"Christian Value",         desc:"Christian character, daily devotion, and ethical leadership — the foundation of everything we build.", c:"#7c3aed" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png",   title:"Digital & Tech",          desc:"Compulsory coding, electronics, robotics, and Mandarin. Chinese mastery delivery — no shortcuts.", c:"#0891b2", imgPosition:"75% 25%" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656380/ChatGPT_Image_Aug_1_2026_02_43_36_PM_fdvbka.png",  title:"Creative & Vocational",   desc:"Furniture or Fashion Design. Real products built with real hands. Technique mastered before creativity.", c:"#c2410c" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785868209/ChatGPT_Image_Aug_4_2026_07_26_26_PM_xangh4.png",title:"Enterprise",              desc:"Hands-on enterprise projects from JSS3. Students plan, pitch, and build real ideas with confidence.", c:"#16a34a" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_04_32_50_PM_wu8phm.png",title:"Leadership & Character",  desc:"Servant leadership, presentation confidence, and community responsibility — formed over six years.", c:GOLD },
 ];
 
-function PillarImg({ src, alt, color }) {
+function PillarImg({ src, alt, color, position }) {
   const [err, setErr] = useState(false);
   if (err) return (
-    <div style={{ width:"100%", height:180, background:`${color}18`, display:"flex", alignItems:"center", justifyContent:"center", marginBottom:0 }}>
+    <div style={{ width:"100%", height:230, background:`${color}18`, display:"flex", alignItems:"center", justifyContent:"center", marginBottom:0 }}>
       <div style={{ width:56, height:56, borderRadius:"50%", background:color, opacity:.25 }} />
     </div>
   );
-  return <img src={src} alt={alt} onError={() => setErr(true)} style={{ width:"100%", height:180, objectFit:"cover", display:"block" }} />;
+  return <img src={src} alt={alt} onError={() => setErr(true)} style={{ width:"100%", height:230, objectFit:"cover", objectPosition: position || "center", display:"block" }} />;
 }
 
 function PillarCard({ p, style }) {
@@ -129,7 +126,7 @@ function PillarCard({ p, style }) {
       >
         <div style={{ position: "relative", overflow: "hidden" }}>
           <div style={{ transform: hov ? "scale(1.05)" : "scale(1)", transition: "transform .7s cubic-bezier(.16,1,.3,1)" }}>
-            <PillarImg src={p.img} alt={p.title} color={p.c} />
+            <PillarImg src={p.img} alt={p.title} color={p.c} position={p.imgPosition} />
           </div>
           {/* gradient wash that fades in on hover */}
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg,transparent 55%,${p.c}22)`, opacity: hov ? 1 : 0, transition: "opacity .45s ease", pointerEvents: "none" }} />
@@ -247,7 +244,7 @@ function TeachImg() {
       <div style={{ width:72, height:72, borderRadius:"50%", background:"rgba(255,255,255,.1)" }} />
     </div>
   );
-  return <img src="/school/teaching.jpg" alt="Teaching at Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", borderRadius:20, display:"block", boxShadow:"0 24px 64px rgba(10,30,66,.14)" }} />;
+  return <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656391/ChatGPT_Image_Aug_1_2026_07_11_05_PM_dufctd.png" alt="Teaching at Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", borderRadius:20, display:"block", boxShadow:"0 24px 64px rgba(10,30,66,.14)" }} />;
 }
 
 function HowWeTeach() {
@@ -260,7 +257,7 @@ function HowWeTeach() {
   ];
   return (
     <section style={{ background: G50, padding: "100px 40px" }}>
-      <div ref={ref} style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="htGrid">
+      <div ref={ref} style={{ maxWidth: 1320, margin: "0 auto", display: "grid", gridTemplateColumns: ".85fr 1.15fr", gap: 72, alignItems: "center", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="htGrid">
         <div>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>HOW WE TEACH</span>
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(26px,3vw,38px)", color: BLUE, marginTop: 12, marginBottom: 24 }}>Two delivery methods. <span style={{ color: GOLD }}>One standard of excellence.</span></h2>
@@ -291,7 +288,7 @@ function LeadershipEnterprise() {
   const [ref, iv] = useInView(0.1);
   const [imgErr, setImgErr] = useState(false);
   return (
-    <section style={{ background: WHITE, padding: "100px 40px" }}>
+    <section style={{ background: WHITE, padding: "100px 40px 20px" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }}>
 
         <div style={{ textAlign: "center", marginBottom: 48 }}>
@@ -301,25 +298,15 @@ function LeadershipEnterprise() {
         </div>
 
         {/* Photo banner */}
-        <div style={{ borderRadius: 16, overflow: "hidden", height: 340, marginBottom: 56, position: "relative", background: G50 }}>
+        <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "1672 / 941", marginBottom: 56, position: "relative", background: G50 }}>
           {!imgErr
-            ? <img src="/images/leadership-banner.jpg" alt="Leadership & Enterprise at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            ? <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785849090/ChatGPT_Image_Aug_1_2026_02_05_07_PM_nlmgqd.png" alt="Leadership & Enterprise at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             : null
           }
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none", opacity: imgErr ? 1 : 0 }}>
             <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Leadership session / enterprise photo</div>
             <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/leadership-banner.jpg</div>
           </div>
-        </div>
-
-        <div style={{ background: `linear-gradient(135deg,${BLUE},${BLUE_D})`, borderRadius: 20, padding: "44px 52px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 24, position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", inset: 0, opacity: .04, backgroundImage: "linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
-          <div style={{ position: "relative" }}>
-            <div style={{ fontFamily: BODY, fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: 2, marginBottom: 10 }}>JSS3 — REAL MICRO-BUSINESS</div>
-            <div style={{ fontFamily: HEADING, fontSize: "clamp(20px,2.5vw,28px)", fontWeight: 700, color: WHITE, marginBottom: 10 }}>Students run a real business with real customers.</div>
-            <div style={{ fontFamily: BODY, fontSize: 15, color: "rgba(255,255,255,.65)" }}>Not a simulation. Not a classroom exercise. A real business.</div>
-          </div>
-          <Link to="/pillars" style={{ fontFamily: BODY, fontWeight: 700, fontSize: 14, background: GOLD, color: WHITE, padding: "16px 36px", borderRadius: 10, textDecoration: "none", letterSpacing: .5, whiteSpace: "nowrap", position: "relative" }}>Explore the Programme →</Link>
         </div>
 
       </div>
@@ -341,7 +328,7 @@ function Testimonials() {
   const [ref,iv]=useInView();
   useEffect(()=>{const t=setInterval(()=>setCur(c=>(c+1)%tData.length),6000);return()=>clearInterval(t)},[]);
   return (
-    <section style={{ background:WHITE, padding:"100px 40px" }}>
+    <section style={{ background:WHITE, padding:"50px 40px 100px" }}>
       <div ref={ref} style={{ maxWidth:900, margin:"0 auto", textAlign:"center" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>PARENT VOICES</span>
         <h2 style={{ fontFamily:HEADING, fontSize:"clamp(26px,3vw,38px)", color:BLUE, marginTop:12, marginBottom:48 }}>What our families say</h2>

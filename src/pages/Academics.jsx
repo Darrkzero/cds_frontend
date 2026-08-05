@@ -6,7 +6,7 @@ import CtaStrip from "../components/CtaStrip";
 
 const tracks = [
   {
-    img: "/images/academics-card-academic.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656390/ChatGPT_Image_Aug_2_2026_09_09_57_AM_hnoieq.png",
     imgAlt: "Academic subjects at Creators DigiTech",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -17,7 +17,7 @@ const tracks = [
     desc: "Delivered at international depth, grounded in Nigerian reality. Students reason, apply, and articulate. WAEC-ready from Day 1.",
   },
   {
-    img: "/images/academics-card-coding.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656391/ChatGPT_Image_Aug_1_2026_07_11_05_PM_dufctd.png",
     imgAlt: "Technology and coding session",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -28,8 +28,9 @@ const tracks = [
     desc: "Compulsory for every student. Delivered using a mastery model — students prove they can do it before they move on.",
   },
   {
-    img: "/images/academics-card-vocational.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_05_46_03_PM_vthmfs.png",
     imgAlt: "Vocational and creative work",
+    imgPosition: "center top",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>
@@ -59,9 +60,9 @@ function TrackCard({ t, index, iv }) {
       {/* accent bar on top of image */}
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, zIndex: 2, background: `linear-gradient(90deg,${BLUE},${GOLD})`, transform: hov ? "scaleX(1)" : "scaleX(.4)", transformOrigin: "left", transition: "transform .4s ease" }} />
       {/* card image */}
-      <div style={{ height: 190, position: "relative", background: G100 }}>
+      <div style={{ height: 290, position: "relative", background: G100 }}>
         {!imgErr
-          ? <img src={t.img} alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          ? <img src={t.img} alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.imgPosition || "center center", display: "block" }} />
           : (
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, border: `2px dashed ${G100}` }}>
               <div style={{ fontFamily: BODY, fontSize: 12, color: G600, fontWeight: 600 }}>{t.title}</div>
@@ -101,7 +102,7 @@ function Standard() {
 function ClassroomSplit() {
   const [ref, iv] = useInView();
   return (
-    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 560 }} className="stGrid">
+    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", minHeight: 560 }} className="stGrid">
       {/* Left — text */}
       <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(-30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>INSIDE THE CLASSROOM</span>
@@ -113,11 +114,7 @@ function ClassroomSplit() {
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="/images/academics-classroom.jpg" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none" }}>
-          <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Classroom photo</div>
-          <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-classroom.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656397/IMG_2810_z1f0ta.jpg" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
     </section>
   );
@@ -158,15 +155,11 @@ function Curriculum() {
         </div>
 
         {/* Photo banner */}
-        <div style={{ borderRadius: 16, overflow: "hidden", height: 300, marginBottom: 40, position: "relative", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .7s cubic-bezier(.16,1,.3,1)" }}>
+        <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "1448 / 1086", marginBottom: 40, position: "relative", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .7s cubic-bezier(.16,1,.3,1)" }}>
           {!imgErr
-            ? <img src="/images/academics-lab.jpg" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            ? <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             : null
           }
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none", opacity: imgErr ? 1 : 0 }}>
-            <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Lab / technology photo</div>
-            <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-lab.jpg</div>
-          </div>
         </div>
 
         <div style={{ opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .6s .15s" }}>
@@ -183,14 +176,10 @@ function Curriculum() {
 function TechSplit() {
   const [ref, iv] = useInView();
   return (
-    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 560 }} className="stGrid">
+    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", minHeight: 560 }} className="stGrid">
       {/* Left — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
-        <img src="/images/academics-tech.jpg" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none" }}>
-          <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Tech / vocational session photo</div>
-          <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-tech.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656381/ChatGPT_Image_Aug_1_2026_02_12_16_PM_m8gqkb.png" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
       <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
@@ -258,7 +247,8 @@ export default function Academics() {
       title="Your child will understand."
       titleAccent="Not just pass."
       subtitle="Every subject. Every lesson. Every day — your child must be able to explain what they learned, not just repeat it."
-      bgImage="/images/academics-hero.jpg"
+      minHeight="100vh"
+      bgImage="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656368/ChatGPT_Image_Aug_1_2026_05_15_53_PM_itfdyz.png"
     />
     <Standard />
     <ClassroomSplit />

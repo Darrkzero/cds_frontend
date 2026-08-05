@@ -19,7 +19,7 @@ function QuoteStrip() {
 function OurStory() {
   const [ref,iv]=useInView();
   return (
-    <section ref={ref} style={{ display:"grid", gridTemplateColumns:"1fr 1fr", minHeight:560 }} className="stGrid">
+    <section ref={ref} style={{ display:"grid", gridTemplateColumns:"1fr 1.3fr", minHeight:560 }} className="stGrid">
       {/* Left — text */}
       <div style={{ padding:"15vh 8vw", display:"flex", flexDirection:"column", justifyContent:"center", background:WHITE, opacity:iv?1:0, transform:iv?"translateX(0)":"translateX(-30px)", transition:"all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR STORY</span>
@@ -32,12 +32,7 @@ function OurStory() {
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position:"relative", minHeight:480, background:G50, opacity:iv?1:0, transition:"opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="/images/about-story.jpg" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
-        {/* placeholder shown when image is missing */}
-        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8, border:`2px dashed ${G100}`, pointerEvents:"none" }}>
-          <div style={{ fontFamily:BODY, fontSize:13, color:G600, fontWeight:600 }}>School photo</div>
-          <div style={{ fontFamily:BODY, fontSize:12, color:"#aaa" }}>Place image at /public/images/about-story.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656373/ChatGPT_Image_Aug_2_2026_07_37_36_AM_pszcja.png" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
       </div>
     </section>
   );
@@ -138,7 +133,7 @@ function AtAGlance() {
 
 export default function About() {
   return (<>
-    <PageHero breadcrumb="About Us" title="Not another school." titleAccent="A different kind." subtitle="Built for one purpose — to produce young Nigerians who are academically strong, technologically capable, enterprise-aware, and grounded in unshakeable Christian character." minHeight="100vh" bgImage="/images/about-hero.jpg" />
+    <PageHero breadcrumb="About Us" title="Not another school." titleAccent="A different kind." subtitle="Built for one purpose — to produce young Nigerians who are academically strong, technologically capable, enterprise-aware, and grounded in unshakeable Christian character." minHeight="100vh" bgImage="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656395/ChatGPT_Image_Aug_1_2026_01_55_33_PM_rjalba.png" />
     <QuoteStrip />
     <OurStory />
     <VisionMission />

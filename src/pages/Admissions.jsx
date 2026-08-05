@@ -153,14 +153,10 @@ function HowToApply() {
 function AdmissionsSplit() {
   const [ref, iv] = useInView();
   return (
-    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 560 }} className="stGrid">
+    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", minHeight: 680 }} className="stGrid">
       {/* Left — full-bleed image */}
-      <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
-        <img src="/images/admissions-visit.jpg" alt="Admissions at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none" }}>
-          <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Parent & child visit photo</div>
-          <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/admissions-visit.jpg</div>
-        </div>
+      <div style={{ position: "relative", minHeight: 620, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656379/ChatGPT_Image_Aug_1_2026_07_08_33_PM_lywpio.png" alt="Admissions at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
       <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
@@ -177,8 +173,10 @@ function AdmissionsSplit() {
 
 function DetailCard({ d, index, iv }) {
   const [hov, setHov] = useState(false);
+  const isAdmissionsEmail = d.label === "Admissions Email";
   return (
     <div
+      className={isAdmissionsEmail ? "detailCard detailCardEmail" : "detailCard"}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{
         display: "flex", gap: 20, alignItems: "flex-start",
@@ -192,9 +190,9 @@ function DetailCard({ d, index, iv }) {
         cursor: "default",
       }}>
       <div style={{ color: hov ? WHITE : GOLD, flexShrink: 0, transition: "color .3s" }}>{d.icon}</div>
-      <div>
+      <div style={{ minWidth: 0 }}>
         <div style={{ fontFamily: BODY, fontSize: 11, fontWeight: 700, color: GOLD, letterSpacing: 1.5, marginBottom: 6 }}>{d.label.toUpperCase()}</div>
-        <div style={{ fontFamily: BODY, fontSize: 15, color: hov ? "rgba(255,255,255,.9)" : BLUE, fontWeight: 500, lineHeight: 1.6, transition: "color .3s" }}>{d.value}</div>
+        <div className={isAdmissionsEmail ? "detailCardEmailValue" : undefined} style={{ fontFamily: BODY, fontSize: isAdmissionsEmail ? 14 : 15, color: hov ? "rgba(255,255,255,.9)" : BLUE, fontWeight: 500, lineHeight: 1.6, overflowWrap: isAdmissionsEmail ? "normal" : "anywhere", whiteSpace: isAdmissionsEmail ? "nowrap" : "normal", transition: "color .3s" }}>{d.value}</div>
       </div>
     </div>
   );
@@ -235,7 +233,7 @@ function KeyDetails() {
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>KEY DETAILS</span>
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,42px)", color: BLUE, marginTop: 12 }}>Everything you need <span className="shimmer-text">to know.</span></h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 20 }} className="kdGrid">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(400px,1fr))", gap: 20 }} className="kdGrid">
           {details.map((d, i) => <DetailCard key={i} d={d} index={i} iv={iv} />)}
         </div>
       </div>
@@ -262,7 +260,11 @@ export default function Admissions() {
       title="Your child belongs here."
       titleAccent="JSS1 · JSS2 · September 2026"
       subtitle="Creators DigiTech School is for the child whose parents want more than exam results. More than a certificate."
-      light
+      minHeight="820px"
+      bgImage="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_04_32_50_PM_wu8phm.png"
+      imagePosition="center top"
+      ctaText="Start Your Application"
+      ctaTo="/contact"
     />
     <AdmissionsSplit />
     <Fees />
