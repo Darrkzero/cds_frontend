@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to fees.local.json and fill in the real amounts. fees.local.json is gitignored so figures never reach the repository. Amounts are plain integers in naira; the session total is calculated.",
+  "applicationFee": 0,
+  "firstTerm": 0,
+  "secondTerm": 0,
+  "thirdTerm": 0
+}

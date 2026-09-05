@@ -1,149 +1,174 @@
 import { useState } from "react";
 import { useInView } from "../hooks/useAnimations";
-import { BLUE, BLUE_DD, GOLD, WHITE, G50, G100, G400, G600, HEADING, BODY } from "../constants/theme";
+import { BLUE, BLUE_DD, GOLD, WHITE, G50, G100, G600, HEADING, BODY } from "../constants/theme";
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "../constants/forms";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 
-const termData = [
-  {
-    label: "ALPHA", sub: "1st Term", index: "01",
-    items: [
-      { name: "Tuition", amount: "200,000" },
-      { name: "Coding & Robotics", amount: "48,500" },
-      { name: "Books & Learning Resources", amount: "162,000", once: true },
-      { name: "Uniform Package", amount: "120,000", once: true },
-    ],
-    total: "530,500",
-  },
-  {
-    label: "RENEWAL", sub: "2nd Term", index: "02",
-    items: [
-      { name: "Tuition", amount: "200,000" },
-      { name: "Coding & Robotics", amount: "48,500" },
-    ],
-    total: "248,500",
-    note: "Books & uniform covered in 1st term",
-  },
-  {
-    label: "OMEGA", sub: "3rd Term", index: "03",
-    items: [
-      { name: "Tuition", amount: "200,000" },
-      { name: "Coding & Robotics", amount: "48,500" },
-    ],
-    total: "248,500",
-    note: "Books & uniform covered in 1st term",
-  },
+const applySteps = [
+  <>Request the application form — email <a href="mailto:admissions@creatorsdigitechschool.com" style={{ color: GOLD, fontWeight: 700, textDecoration: "none" }}>admissions@creatorsdigitechschool.com</a> or WhatsApp <a href="https://wa.me/2348169563758" target="_blank" rel="noopener noreferrer" style={{ color: GOLD, fontWeight: 700, textDecoration: "none" }}>08169563758</a>. We send it back immediately.</>,
+  <><b style={{ color: BLUE }}>Submit the application form.</b> Complete the official form and return it with your child&apos;s supporting documents:</>,
+  <><b style={{ color: BLUE }}>Pay the application fee.</b> This is payable on submission and is non-refundable.</>,
+  <><b style={{ color: BLUE }}>Entrance assessment.</b> English comprehension, Mathematics and logical reasoning. We test thinking — not memorisation.</>,
+  <><b style={{ color: BLUE }}>Student interaction session.</b> A relaxed conversation with your child. We want to know who they are beyond their grades.</>,
+  <><b style={{ color: BLUE }}>Parent alignment interview.</b> We confirm that parent and school are fully aligned — on values, policies and expectations — before any offer is made.</>,
+  <><b style={{ color: BLUE }}>Admission offer &amp; acceptance.</b> A formal offer letter is issued to successful families. Welcome to Creators DigiTech School!</>,
+  <><b style={{ color: BLUE }}>Fee payment &amp; enrolment confirmation.</b> Payment confirms and secures the space. Classes are capped at 20 — once full, a waiting list applies.</>,
 ];
 
-function TermCard({ t, i, iv }) {
-  const [hov, setHov] = useState(false);
+
+const supportingDocs = ["Birth certificate", "Most recent school report card", "One passport photograph"];
+
+function NextSteps() {
+  const [docsOpen, setDocsOpen] = useState(false);
+  const [btnHov, setBtnHov] = useState(false);
+  const [applyHov, setApplyHov] = useState(false);
   return (
-    <div
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{
-        background: WHITE, borderRadius: 20, overflow: "hidden",
-        border: `1px solid ${hov ? BLUE : G100}`,
-        boxShadow: hov ? "0 20px 56px rgba(26,35,90,.14)" : "0 2px 16px rgba(0,0,0,.05)",
-        transform: iv ? (hov ? "translateY(-6px)" : "translateY(0)") : "translateY(30px)",
-        opacity: iv ? 1 : 0,
-        transition: `all .5s cubic-bezier(.16,1,.3,1) ${i * .12}s`,
-        cursor: "default",
-      }}>
-      {/* card header */}
-      <div style={{ background: BLUE, padding: "28px 32px" }}>
-        <div style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,.5)", letterSpacing: 3, marginBottom: 4 }}>{t.index}</div>
-        <div style={{ fontFamily: HEADING, fontSize: 26, color: WHITE, fontWeight: 700 }}>{t.label}</div>
-        <div style={{ fontFamily: BODY, fontSize: 16, color: GOLD, marginTop: 2 }}>{t.sub}</div>
-      </div>
+    <div className="ntPanel" style={{ background: G50, borderRadius: 20, padding: "60px 64px", border: `1px solid ${G100}` }}>
+      <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3vw,38px)", fontWeight: 800, marginBottom: 28, lineHeight: 1.15 }}>
+        <span style={{ color: GOLD }}>Next</span> <span style={{ color: BLUE }}>Steps</span>
+      </h2>
 
-      {/* line items */}
-      <div style={{ padding: "8px 32px 0" }}>
-        {t.items.map((item, j) => (
-          <div key={j} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 0", borderBottom: `1px solid ${G100}` }}>
-            <div>
-              <span style={{ fontFamily: BODY, fontSize: 17, color: G600, fontWeight: 700 }}>{item.name}</span>
-              {item.once && <span style={{ fontFamily: BODY, fontSize: 11, fontWeight: 700, color: GOLD, background: "rgba(187,139,28,.1)", padding: "2px 8px", borderRadius: 20, marginLeft: 8, letterSpacing: .5 }}>1ST TERM ONLY</span>}
-            </div>
-            <span style={{ fontFamily: BODY, fontSize: 17, fontWeight: 700, color: BLUE }}>₦{item.amount}</span>
-          </div>
+      <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+        {applySteps.map((step, i) => (
+          <li key={i} style={{ display: "flex", gap: 10, marginBottom: 16, fontFamily: BODY, fontSize: 17.5, color: G600, lineHeight: 1.75 }}>
+            <span style={{ fontWeight: 800, color: BLUE, flexShrink: 0 }}>{i + 1}.</span>
+            <span>
+              {step}
+              {i === 1 && (
+                <>
+                  <button
+                    onClick={() => setDocsOpen(o => !o)}
+                    onMouseEnter={() => setBtnHov(true)} onMouseLeave={() => setBtnHov(false)}
+                    style={{ display: "block", marginTop: 14, background: btnHov ? "#a07418" : GOLD, color: WHITE, border: "none", borderRadius: 8, padding: "13px 26px", fontFamily: BODY, fontSize: 14, fontWeight: 700, letterSpacing: .3, cursor: "pointer", transition: "background .25s ease" }}>
+                    Supporting documents {docsOpen ? "▴" : "▾"}
+                  </button>
+                  <ul style={{ listStyle: "none", padding: docsOpen ? "14px 0 4px" : 0, margin: 0, maxHeight: docsOpen ? 160 : 0, overflow: "hidden", transition: "all .4s cubic-bezier(.16,1,.3,1)" }}>
+                    {supportingDocs.map((d, j) => (
+                      <li key={j} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 16.5, color: G600, marginBottom: 7 }}>
+                        <span style={{ color: GOLD, fontWeight: 800 }}>·</span>{d}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </span>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      {/* total */}
-      <div style={{ margin: "20px 32px 28px", background: `linear-gradient(135deg,${BLUE},#0f1e55)`, borderRadius: 14, padding: "22px 28px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div>
-          <div style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,.5)", letterSpacing: 2, marginBottom: 6 }}>TOTAL THIS TERM</div>
-          <div style={{ fontFamily: HEADING, fontSize: 32, color: GOLD, fontWeight: 700 }}>₦{t.total}</div>
-        </div>
-        {t.note && <div style={{ fontFamily: BODY, fontSize: 14, color: WHITE, maxWidth: 140, textAlign: "right", lineHeight: 1.5 }}>{t.note}</div>}
-      </div>
+      <Link to="/contact"
+        onMouseEnter={() => setApplyHov(true)} onMouseLeave={() => setApplyHov(false)}
+        style={{ display: "inline-block", marginTop: 30, background: applyHov ? "#0f1e55" : BLUE, color: WHITE, padding: "15px 40px", borderRadius: 8, fontFamily: BODY, fontSize: 14, fontWeight: 700, letterSpacing: .3, textDecoration: "none", transition: "background .25s ease" }}>
+        Apply now
+      </Link>
     </div>
   );
 }
 
-function Fees() {
-  const [ref, iv] = useInView();
-  return (
-    <section className="secPad" style={{ background: G50, padding: "100px 40px 56px" }}>
-      <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>SCHOOL FEES — 2026/2027</span>
-          <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12 }}>Clear, <span className="shimmer-text">transparent pricing.</span></h2>
-          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, maxWidth: 560, margin: "16px auto 0" }}>Three terms, three clear fee breakdowns. No hidden charges.</p>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 28 }} className="feesGrid">
-          {termData.map((t, i) => <TermCard key={i} t={t} i={i} iv={iv} />)}
-        </div>
-        <p style={{ fontFamily: BODY, fontSize: 15, color: G400, marginTop: 28, fontStyle: "italic", textAlign: "center" }}>Skill pathway materials billed separately. Instalment plans available on formal written request, at least 7 working days before term begins.</p>
-      </div>
-    </section>
-  );
-}
+function EnquiryForm() {
+  const [fm, setFm] = useState({ fn: "", ln: "", em: "", ph: "", cur: "", want: "", src: "", msg: "" });
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [btnHov, setBtnHov] = useState(false);
 
-function StepItem({ s, index, iv }) {
-  const [hov, setHov] = useState(false);
+  const submit = async () => {
+    if (!fm.fn || !fm.em || !fm.ph) { setError("Please fill in your name, email and phone number."); return; }
+    setError(""); setLoading(true);
+    try {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Admissions Enquiry — ${fm.fn} ${fm.ln}${fm.want ? ` (${fm.want})` : ""}`,
+          name: `${fm.fn} ${fm.ln}`,
+          email: fm.em,
+          phone: fm.ph,
+          current_class: fm.cur,
+          interested_class: fm.want,
+          heard_about_us: fm.src,
+          message: fm.msg,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) { setSent(true); setFm({ fn: "", ln: "", em: "", ph: "", cur: "", want: "", src: "", msg: "" }); }
+      else setError("Something went wrong. Please try again or call us directly.");
+    } catch { setError("Something went wrong. Please try again or call us directly."); }
+    finally { setLoading(false); }
+  };
+
+  const field = {
+    width: "100%", padding: "14px 16px", borderRadius: 8,
+    border: `1px solid ${G100}`, background: WHITE,
+    fontFamily: BODY, fontSize: 14.5, color: BLUE,
+    outline: "none", boxSizing: "border-box", transition: "border-color .2s",
+  };
+  const focus = e => (e.target.style.borderColor = GOLD);
+  const blur = e => (e.target.style.borderColor = G100);
+
   return (
-    <div
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{
-        display: "grid", gridTemplateColumns: "64px 1fr", gap: 24,
-        padding: "28px 24px", borderRadius: 16,
-        background: hov ? WHITE : "transparent",
-        borderBottom: `1px solid ${G100}`,
-        boxShadow: hov ? "0 4px 24px rgba(0,0,0,.07)" : "none",
-        opacity: iv ? 1 : 0,
-        transform: iv ? "translateX(0)" : "translateX(-20px)",
-        transition: `all .5s cubic-bezier(.16,1,.3,1) ${index * .08}s`,
-        cursor: "default",
-      }}>
-      <div style={{ width: 48, height: 48, borderRadius: "50%", background: `linear-gradient(135deg,${BLUE},${GOLD})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BODY, fontSize: 20, fontWeight: 700, color: WHITE, flexShrink: 0 }}>{s.n}</div>
-      <div>
-        <h3 style={{ fontFamily: HEADING, fontSize: 20, color: BLUE, marginBottom: 8 }}>{s.title}</h3>
-        <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.75 }}>{s.desc}</p>
-      </div>
+    <div className="ntPanel" style={{ background: "#FDFAF2", borderRadius: 20, padding: "60px 64px", border: "1px solid rgba(187,139,28,.18)" }}>
+      <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3vw,38px)", fontWeight: 800, color: GOLD, textAlign: "center", marginBottom: 12 }}>Admissions</h2>
+      <p style={{ fontFamily: BODY, fontSize: 15, color: G600, textAlign: "center", marginBottom: 32 }}>Request information or schedule your visit now.</p>
+
+      {sent ? (
+        <div style={{ textAlign: "center", padding: "48px 20px" }}>
+          <div style={{ fontSize: 44, marginBottom: 14 }}>✅</div>
+          <h3 style={{ fontFamily: HEADING, fontSize: 21, color: BLUE, marginBottom: 8 }}>Enquiry sent!</h3>
+          <p style={{ fontFamily: BODY, fontSize: 15, color: G600 }}>Our admissions team will be in touch within 24 hours.</p>
+          <button onClick={() => setSent(false)} style={{ marginTop: 22, padding: "12px 26px", borderRadius: 8, border: `2px solid ${GOLD}`, background: "transparent", color: GOLD, fontFamily: BODY, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>Send another</button>
+        </div>
+      ) : (
+        <>
+          <div className="efRow" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+            <input placeholder="Your name *" value={fm.fn} onChange={e => setFm({ ...fm, fn: e.target.value })} style={field} onFocus={focus} onBlur={blur} />
+            <input placeholder="Your surname" value={fm.ln} onChange={e => setFm({ ...fm, ln: e.target.value })} style={field} onFocus={focus} onBlur={blur} />
+          </div>
+          <div className="efRow" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+            <input type="email" placeholder="Your email *" value={fm.em} onChange={e => setFm({ ...fm, em: e.target.value })} style={field} onFocus={focus} onBlur={blur} />
+            <input type="tel" placeholder="Your phone number *" value={fm.ph} onChange={e => setFm({ ...fm, ph: e.target.value })} style={field} onFocus={focus} onBlur={blur} />
+          </div>
+          <div className="efRow" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+            <input placeholder="Current class" value={fm.cur} onChange={e => setFm({ ...fm, cur: e.target.value })} style={field} onFocus={focus} onBlur={blur} />
+            <select value={fm.want} onChange={e => setFm({ ...fm, want: e.target.value })} style={{ ...field, cursor: "pointer", color: fm.want ? BLUE : "#9b9b9b" }} onFocus={focus} onBlur={blur}>
+              <option value="">Class applying for</option>
+              <option>JSS1</option>
+              <option>JSS2</option>
+            </select>
+          </div>
+          <select value={fm.src} onChange={e => setFm({ ...fm, src: e.target.value })} style={{ ...field, cursor: "pointer", marginBottom: 14, color: fm.src ? BLUE : "#9b9b9b" }} onFocus={focus} onBlur={blur}>
+            <option value="">How did you learn about us?</option>
+            {["Facebook or Instagram", "WhatsApp", "Google search", "A friend or family member", "Church", "Flyer or banner", "Other"].map(o => <option key={o}>{o}</option>)}
+          </select>
+          <textarea placeholder="Message" rows={4} value={fm.msg} onChange={e => setFm({ ...fm, msg: e.target.value })} style={{ ...field, resize: "vertical", marginBottom: 20 }} onFocus={focus} onBlur={blur} />
+
+          {error && <div style={{ fontFamily: BODY, fontSize: 13, color: "#dc2626", marginBottom: 14, padding: "10px 14px", borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca" }}>{error}</div>}
+
+          <button onClick={submit} disabled={loading}
+            onMouseEnter={() => setBtnHov(true)} onMouseLeave={() => setBtnHov(false)}
+            style={{ width: "100%", padding: "16px", borderRadius: 8, border: "none", background: btnHov && !loading ? "#0f1e55" : BLUE, color: WHITE, fontFamily: BODY, fontSize: 15, fontWeight: 700, letterSpacing: .3, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? .7 : 1, transition: "background .25s ease" }}>
+            {loading ? "Sending…" : "Send"}
+          </button>
+        </>
+      )}
     </div>
   );
 }
 
 function HowToApply() {
   const [ref, iv] = useInView();
-  const steps = [
-    { n: "1", title: "Request the Application Form", desc: "Email or WhatsApp our admissions team. We will send you the form immediately." },
-    { n: "2", title: "Submit with Supporting Documents", desc: "Return the completed form with your child's birth certificate, most recent school report card, and one passport photograph." },
-    { n: "3", title: "Short Entrance Assessment", desc: "English and Mathematics. Short, focused, and fair. We are looking at how your child thinks — not what they have been drilled to reproduce." },
-    { n: "4", title: "We Meet Your Child", desc: "A relaxed, informal conversation. No pressure, no interrogation. We simply want to know who your child is beyond their grades." },
-    { n: "5", title: "Parent Alignment Conversation", desc: "Before any offer is made, we confirm that you and the school are fully aligned — on expectations, values, the no-phone policy, devotion, and academic standards." },
-    { n: "6", title: "Offer Letter & Enrolment", desc: "Successful families receive a formal offer letter. Fee payment confirms and secures the space. Classes are capped at 15. Once full, they are closed." },
-  ];
   return (
-    <section className="secPad" style={{ background: G50, padding: "56px 40px 100px" }}>
-      <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 56 }}>
+    <section className="secPad" style={{ background: WHITE, padding: "56px 28px 100px" }}>
+      <div ref={ref} style={{ maxWidth: 1660, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>HOW TO APPLY</span>
-          <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12 }}>Six simple steps.</h2>
+          <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12 }}>From first enquiry <span className="shimmer-text">to first day.</span></h2>
         </div>
-        <div style={{ maxWidth: 860, margin: "0 auto" }}>
-          {steps.map((s, i) => <StepItem key={i} s={s} index={i} iv={iv} />)}
+        <div className="htaGrid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }}>
+          <NextSteps />
+          <EnquiryForm />
         </div>
       </div>
     </section>
@@ -207,7 +232,7 @@ function KeyDetails() {
     },
     {
       icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>,
-      label: "Classes Available", value: "JSS1 and JSS2",
+      label: "Entry Classes", value: "JSS1 (from Primary 5 & 6) · JSS2 (limited transfer)",
     },
     {
       icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>,
@@ -215,7 +240,7 @@ function KeyDetails() {
     },
     {
       icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
-      label: "School Hours", value: "Mon–Thu: 7:30am–4:30pm · Fri: 7:30am–2:30pm",
+      label: "School Hours", value: "Mon–Fri: 7:30am–4:00pm · Devotion 7:30am",
     },
     {
       icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
@@ -224,6 +249,10 @@ function KeyDetails() {
     {
       icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.56 16z"/></svg>,
       label: "Phone / WhatsApp", value: "08169563758",
+    },
+    {
+      icon: <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2Z"/></svg>,
+      label: "Office Hours", value: "Mon–Fri: 8:00am–4:00pm · Sat: 10:00am–1:00pm (by appointment)",
     },
   ];
   return (
@@ -267,7 +296,6 @@ export default function Admissions() {
       ctaTo="/contact"
     />
     <AdmissionsSplit />
-    <Fees />
     <HowToApply />
     <KeyDetails />
     <FinalCta />

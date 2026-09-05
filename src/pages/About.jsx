@@ -9,8 +9,8 @@ function QuoteStrip() {
   return (
     <section style={{ background:GOLD, padding:"40px 40px", textAlign:"center" }}>
       <div style={{ maxWidth:800, margin:"0 auto" }}>
-        <blockquote style={{ fontFamily:HEADING, fontSize:"clamp(18px,2.2vw,26px)", color:BLUE_D, fontStyle:"italic", lineHeight:1.5, marginBottom:8 }}>"The future rewards ability, not memorisation."</blockquote>
-        <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:BLUE_D, letterSpacing:1.5, opacity:.7 }}>— CREATORS DIGITECH SCHOOL</span>
+        <blockquote style={{ fontFamily:HEADING, fontSize:"clamp(18px,2.2vw,26px)", color:WHITE, fontStyle:"italic", lineHeight:1.5, marginBottom:8 }}>"The future rewards ability, not memorisation."</blockquote>
+        <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:WHITE, letterSpacing:1.5, opacity:.7 }}>— CREATORS DIGITECH SCHOOL</span>
       </div>
     </section>
   );
@@ -113,8 +113,8 @@ function AtAGlance() {
   const [ref,iv]=useInView();
   const facts=[
     {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>,label:"Location",value:"No. 55 Airport Road, Rukpoku, Port Harcourt, Rivers State, Nigeria."},
-    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>,label:"Opening",value:"September 2026. JSS1 and JSS2. Classes strictly capped at 15 students each."},
-    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>,label:"School Hours",value:<>Mon–Thu: 7:30am–4:30pm.<br/>Friday: 7:30am–2:30pm.<br/>Devotion at 7:30am sharp.</>},
+    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>,label:"Opening",value:"September 2026. JSS1 and JSS2. Classes strictly capped at 20 students each."},
+    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>,label:"School Hours",value:<>Mon–Fri: 7:30am–4:00pm.<br/>Devotion at 7:30am sharp.<br/>Academic hours are fully protected.</>},
   ];
   return (
     <section style={{ background:WHITE, padding:"100px 40px" }}>

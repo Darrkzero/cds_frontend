@@ -87,12 +87,12 @@ function Hero() {
 }
 
 const pillarsData = [
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785844084/ChatGPT_Image_Aug_4_2026_12_18_20_PM_t06eau.png",  title:"Academic Excellence",    desc:"Cambridge-informed delivery. Understanding over memorisation. Every lesson ends with proof of learning.", c:"#2563eb" },
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785848762/ChatGPT_Image_Aug_4_2026_02_03_53_PM_e1chc7.png", title:"Christian Value",         desc:"Christian character, daily devotion, and ethical leadership — the foundation of everything we build.", c:"#7c3aed" },
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png",   title:"Digital & Tech",          desc:"Compulsory coding, electronics, robotics, and Mandarin. Chinese mastery delivery — no shortcuts.", c:"#0891b2", imgPosition:"75% 25%" },
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656380/ChatGPT_Image_Aug_1_2026_02_43_36_PM_fdvbka.png",  title:"Creative & Vocational",   desc:"Furniture or Fashion Design. Real products built with real hands. Technique mastered before creativity.", c:"#c2410c" },
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785868209/ChatGPT_Image_Aug_4_2026_07_26_26_PM_xangh4.png",title:"Enterprise",              desc:"Hands-on enterprise projects from JSS3. Students plan, pitch, and build real ideas with confidence.", c:"#16a34a" },
-  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_04_32_50_PM_wu8phm.png",title:"Leadership & Character",  desc:"Servant leadership, presentation confidence, and community responsibility — formed over six years.", c:GOLD },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785844084/ChatGPT_Image_Aug_4_2026_12_18_20_PM_t06eau.png",  title:"Academic Excellence",     desc:"NERDC mastery with Cambridge-informed methodology. Structured assessment, research tasks, and regular presentations.", c:"#2563eb" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png",   title:"STEM & Digital Fluency",   desc:"Compulsory coding and electronics, plus digital competence in productivity tools, design platforms and responsible AI.", c:"#0891b2", imgPosition:"75% 25%" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656380/ChatGPT_Image_Aug_1_2026_02_43_36_PM_fdvbka.png",  title:"Applied Skill Pathways",   desc:"Furniture or Fashion Design — real practical competence, combined with the enterprise thinking that turns skill into value.", c:"#c2410c" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785868209/ChatGPT_Image_Aug_4_2026_07_26_26_PM_xangh4.png",title:"Enterprise & Value Creation", desc:"Identify problems, design solutions, understand economic systems. Weekly sessions using the Technovation methodology.", c:"#16a34a" },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_04_32_50_PM_wu8phm.png",title:"Leadership, Creativity & Personal Development", desc:"Musical instrument competence, public speaking confidence, and collaboration — students who can perform, present and lead.", c:GOLD },
+  { img:"https://res.cloudinary.com/fgf58lgk/image/upload/v1785848762/ChatGPT_Image_Aug_4_2026_02_03_53_PM_e1chc7.png", title:"Christian Character Formation", desc:"Daily devotion, structured Bible engagement, and examinable CRS. Faith is embedded, not decorative.", c:"#7c3aed" },
 ];
 
 function PillarImg({ src, alt, color, position }) {
@@ -184,7 +184,7 @@ function DirectorWelcome() {
   const [imgErr, setImgErr] = useState(false);
   return (
     <section style={{ background: WHITE, padding: "100px 40px" }}>
-      <div ref={ref} style={{ maxWidth: 1300, margin: "0 auto", display: "grid", gridTemplateColumns: "480px 1fr", gap: 80, alignItems: "start", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="dwGrid">
+      <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto", display: "grid", gridTemplateColumns: "580px 1fr", gap: 72, alignItems: "start", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="dwGrid">
 
         {/* Director photo */}
         <div style={{ position: "sticky", top: 132 }}>
@@ -195,16 +195,12 @@ function DirectorWelcome() {
                 <span style={{ fontFamily: BODY, fontSize: 13, color: "rgba(255,255,255,.4)" }}>Director photo</span>
               </div>
             ) : (
-              <img src="/director/director.jpg" alt="The Director" onError={() => setImgErr(true)} style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top", display: "block" }} />
+              <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1788617508/IMG-20260905-WA0003_yb6jds.jpg" alt="The Director" onError={() => setImgErr(true)} style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top", display: "block" }} />
             )}
             <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(10,30,66,.88))", padding: "60px 28px 28px" }}>
               <p style={{ fontFamily: BODY, fontSize: 16, fontStyle: "italic", color: WHITE, marginBottom: 4 }}>The Director</p>
               <p style={{ fontFamily: BODY, fontSize: 13, color: GOLD, letterSpacing: 1 }}>Creators DigiTech School</p>
             </div>
-          </div>
-          <div style={{ marginTop: 20, padding: "18px 22px", background: G50, borderRadius: 12, border: `1px solid ${G100}`, display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 4, height: 40, background: GOLD, borderRadius: 2, flexShrink: 0 }} />
-            <p style={{ fontFamily: BODY, fontSize: 14, color: G600, lineHeight: 1.6, fontStyle: "italic" }}>"Your child deserves more than an ordinary school."</p>
           </div>
         </div>
 
@@ -214,7 +210,7 @@ function DirectorWelcome() {
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,42px)", color: BLUE, marginTop: 12, marginBottom: 28 }}>Welcome to Creators DigiTech School.</h2>
 
           <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85, marginBottom: 20 }}>At Creators DigiTech School, we believe that education is far more than a pathway to examination success. It is a journey of transformation — where young Nigerians discover who they are, what they can build, and who they are becoming.</p>
-          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85, marginBottom: 36 }}>Our school is built on six pillars: Faith, Academic Excellence, Digital & Tech, Creative & Vocational, Enterprise, and Leadership & Character. These are not words on a wall. They are the structural framework of how we operate — in every classroom, every session, every day.</p>
+          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85, marginBottom: 36 }}>Our school is built on six strategic pillars: Academic Excellence; STEM & Digital Fluency; Applied Skill Pathways; Enterprise & Value Creation; Leadership, Creativity & Personal Development; and Christian Character Formation. These are not words on a wall. They are the structural framework of how we operate — in every classroom, every session, every day.</p>
 
           <h3 style={{ fontFamily: HEADING, fontSize: 20, color: BLUE, marginBottom: 14 }}>A Different Kind of Academic Delivery.</h3>
           <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85, marginBottom: 36 }}>Our academic subjects are taught through Cambridge-informed methodology — connecting every topic to real life, requiring students to reason (not just recall), and closing every lesson with a structured written or oral response. Our technology and vocational subjects use Chinese mastery delivery — teacher demonstrates, student replicates exactly, drills until mastered, then innovates. No shortcuts.</p>
@@ -294,7 +290,7 @@ function LeadershipEnterprise() {
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>LEADERSHIP & ENTERPRISE</span>
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,42px)", color: BLUE, marginTop: 12, marginBottom: 20 }}>Six years building real <span style={{ color: GOLD }}>leaders and builders.</span></h2>
-          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, maxWidth: 680, margin: "0 auto", lineHeight: 1.75 }}>This is not a subject on a timetable. It is a six-year formation programme that runs every Friday and accumulates into a portfolio, a real business, and a graduation requirement.</p>
+          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, maxWidth: 680, margin: "0 auto", lineHeight: 1.75 }}>This is not a subject on a timetable. It is a six-year formation programme that runs every week and accumulates into a portfolio, a real business, and a graduation requirement.</p>
         </div>
 
         {/* Photo banner */}

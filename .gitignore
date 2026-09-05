@@ -29,3 +29,7 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+
+# fee figures + generated schedule — never commit real amounts
+scripts/fees.local.json
+scripts/output/

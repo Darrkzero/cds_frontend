@@ -267,13 +267,15 @@ body {
   .vmGrid    { grid-template-columns: 1fr !important; }
   .agGrid    { grid-template-columns: 1fr !important; }
   .acGrid    { grid-template-columns: 1fr !important; }
-  .sdGrid    { grid-template-columns: 1fr !important; }
   .kdGrid    { grid-template-columns: 1fr !important; }
-  .feesGrid  { grid-template-columns: 1fr !important; }
+  .schedRow  { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .outGrid   { grid-template-columns: 1fr !important; }
   .pGrid     { grid-template-columns: 1fr !important; }
   .lGrid     { grid-template-columns: 1fr !important; }
   .pillarCard { grid-template-columns: 1fr !important; }
   .htGrid    { grid-template-columns: 1fr !important; }
+  .htaGrid   { grid-template-columns: 1fr !important; }
+  .ntPanel   { padding: 40px 26px !important; }
   .dwGrid    { grid-template-columns: 1fr !important; }
   .secPad    { padding: 60px 20px !important; }
   .pageHero { min-height: 560px !important; padding: 72px 24px; }
@@ -285,6 +287,7 @@ body {
 
 @media (max-width: 480px) {
   .detailCardEmail { flex-direction: column !important; gap: 12px !important; }
+  .efRow { grid-template-columns: 1fr !important; }
   .detailCardEmailValue { font-size: 13px !important; letter-spacing: -.25px; }
 }
 

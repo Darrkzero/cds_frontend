@@ -61,7 +61,7 @@ export default function Footer() {
             <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid rgba(255,255,255,.1)" }}>
               <iframe
                 title="Creators DigiTech School Location"
-                src="https://maps.google.com/maps?q=4.9109193,6.9992725&z=17&output=embed"
+                src="https://maps.google.com/maps?q=Creators+Digitech+School,+Rukpoku,+Port+Harcourt&ll=4.9109125,6.9991271&z=17&output=embed"
                 width="100%" height="200" style={{ border: "none", display: "block" }}
                 allowFullScreen loading="lazy"
               />
