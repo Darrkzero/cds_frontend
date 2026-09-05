@@ -2,8 +2,7 @@ import { useState, useRef } from "react";
 import { useInView } from "../hooks/useAnimations";
 import { BLUE, GOLD, WHITE, G50, G100, G400, G600, HEADING, BODY } from "../constants/theme";
 import PageHero from "../components/PageHero";
-
-const WEB3FORMS_ACCESS_KEY = "4d4321ea-c914-4340-be89-5fa3591ac85a";
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "../constants/forms";
 
 function HoverLink({ href, base, hover, icon, label }) {
   const [hov, setHov] = useState(false);
@@ -27,7 +26,7 @@ export default function Contact() {
     if (!fm.fn || !fm.em || !fm.msg) { setError("Please fill in your name, email, and message."); return; }
     setError(""); setLoading(true);
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
@@ -89,7 +88,7 @@ export default function Contact() {
           <div style={{ borderRadius:16, overflow:"hidden", border:`1px solid ${G100}`, boxShadow:"0 4px 24px rgba(0,0,0,.06)", flexShrink:0 }}>
             <iframe
               title="Creators DigiTech School Location"
-              src="https://maps.google.com/maps?q=4.9109193,6.9992725&z=17&output=embed"
+              src="https://maps.google.com/maps?q=Creators+Digitech+School,+Rukpoku,+Port+Harcourt&ll=4.9109125,6.9991271&z=17&output=embed"
               width="100%" height="340" style={{ border:"none", display:"block" }}
               allowFullScreen loading="lazy"
             />

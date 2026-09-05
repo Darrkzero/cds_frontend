@@ -6,7 +6,7 @@ import CtaStrip from "../components/CtaStrip";
 
 const tracks = [
   {
-    img: "/images/academics-card-academic.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656390/ChatGPT_Image_Aug_2_2026_09_09_57_AM_hnoieq.png",
     imgAlt: "Academic subjects at Creators DigiTech",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -17,7 +17,7 @@ const tracks = [
     desc: "Delivered at international depth, grounded in Nigerian reality. Students reason, apply, and articulate. WAEC-ready from Day 1.",
   },
   {
-    img: "/images/academics-card-coding.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656391/ChatGPT_Image_Aug_1_2026_07_11_05_PM_dufctd.png",
     imgAlt: "Technology and coding session",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -28,8 +28,9 @@ const tracks = [
     desc: "Compulsory for every student. Delivered using a mastery model — students prove they can do it before they move on.",
   },
   {
-    img: "/images/academics-card-vocational.jpg",
+    img: "https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_05_46_03_PM_vthmfs.png",
     imgAlt: "Vocational and creative work",
+    imgPosition: "center top",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>
@@ -59,9 +60,9 @@ function TrackCard({ t, index, iv }) {
       {/* accent bar on top of image */}
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, zIndex: 2, background: `linear-gradient(90deg,${BLUE},${GOLD})`, transform: hov ? "scaleX(1)" : "scaleX(.4)", transformOrigin: "left", transition: "transform .4s ease" }} />
       {/* card image */}
-      <div style={{ height: 190, position: "relative", background: G100 }}>
+      <div style={{ height: 290, position: "relative", background: G100 }}>
         {!imgErr
-          ? <img src={t.img} alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          ? <img src={t.img} alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.imgPosition || "center center", display: "block" }} />
           : (
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, border: `2px dashed ${G100}` }}>
               <div style={{ fontFamily: BODY, fontSize: 12, color: G600, fontWeight: 600 }}>{t.title}</div>
@@ -101,79 +102,42 @@ function Standard() {
 function ClassroomSplit() {
   const [ref, iv] = useInView();
   return (
-    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 560 }} className="stGrid">
+    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", minHeight: 560 }} className="stGrid">
       {/* Left — text */}
       <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(-30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>INSIDE THE CLASSROOM</span>
         <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 24, lineHeight: 1.2 }}>A lesson here looks different.</h2>
         <div style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85 }}>
           <p style={{ marginBottom: 20 }}>No passive listening. No copying from the board. Every lesson at Creators DigiTech closes with the student producing proof — written, spoken, or built — that they understood what was taught.</p>
-          <p>Small classes of 15 mean every student is seen, every lesson. There is nowhere to hide, and no reason to. The environment is structured, high-expectation, and genuinely supportive.</p>
+          <p>Small classes of 20 mean every student is seen, every lesson. There is nowhere to hide, and no reason to. The environment is structured, high-expectation, and genuinely supportive.</p>
         </div>
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="/images/academics-classroom.jpg" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none" }}>
-          <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Classroom photo</div>
-          <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-classroom.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656397/IMG_2810_z1f0ta.jpg" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
     </section>
-  );
-}
-
-function SubjectTag({ label }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <span
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{
-        fontFamily: BODY, fontSize: 14, fontWeight: 500,
-        color: hov ? WHITE : BLUE,
-        background: hov ? BLUE : WHITE,
-        border: `1px solid ${hov ? BLUE : G100}`,
-        padding: "10px 20px", borderRadius: 50,
-        transition: "all .25s cubic-bezier(.16,1,.3,1)",
-        cursor: "default",
-        boxShadow: hov ? "0 4px 16px rgba(26,35,90,.15)" : "none",
-        transform: hov ? "translateY(-2px)" : "translateY(0)",
-      }}>
-      {label}
-    </span>
   );
 }
 
 function Curriculum() {
   const [ref, iv] = useInView();
   const [imgErr, setImgErr] = useState(false);
-  const subjects = ["Digital Technologies", "STEM Coding", "Electronics & Robotics", "Innovation Lab", "Furniture Design", "Fashion Design", "Music & Performing Arts", "Leadership & Enterprise"];
   return (
     <section style={{ background: WHITE, padding: "100px 40px" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ maxWidth: 700, marginBottom: 40 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE CURRICULUM</span>
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 16, lineHeight: 1.2 }}>Everything a strong student needs — <span className="shimmer-text">and more.</span></h2>
-          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.8 }}>All core subjects are covered. But Creators DigiTech students also leave with something most Nigerian school leavers don't have — real technical skills, real communication ability, and real business experience.</p>
+          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.8 }}>We follow the 2025 reviewed NERDC curriculum, enhanced with Cambridge-informed instructional depth. Every core subject is covered in full. But Creators DigiTech students also leave with something most Nigerian school leavers don't have — real technical skills, real communication ability, and real business experience.</p>
         </div>
 
         {/* Photo banner */}
-        <div style={{ borderRadius: 16, overflow: "hidden", height: 300, marginBottom: 40, position: "relative", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .7s cubic-bezier(.16,1,.3,1)" }}>
+        <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "1448 / 1086", position: "relative", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .7s cubic-bezier(.16,1,.3,1)" }}>
           {!imgErr
-            ? <img src="/images/academics-lab.jpg" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            ? <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             : null
           }
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none", opacity: imgErr ? 1 : 0 }}>
-            <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Lab / technology photo</div>
-            <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-lab.jpg</div>
-          </div>
-        </div>
-
-        <div style={{ opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .6s .15s" }}>
-          <div style={{ fontFamily: BODY, fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: 2, marginBottom: 16 }}>TECHNOLOGY & APPLIED PROGRAMME</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            {subjects.map((s, i) => <SubjectTag key={i} label={s} />)}
-          </div>
         </div>
       </div>
     </section>
@@ -183,14 +147,10 @@ function Curriculum() {
 function TechSplit() {
   const [ref, iv] = useInView();
   return (
-    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: 560 }} className="stGrid">
+    <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", minHeight: 560 }} className="stGrid">
       {/* Left — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
-        <img src="/images/academics-tech.jpg" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none" }}>
-          <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>Tech / vocational session photo</div>
-          <div style={{ fontFamily: BODY, fontSize: 12, color: "#aaa" }}>Place image at /public/images/academics-tech.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656381/ChatGPT_Image_Aug_1_2026_02_12_16_PM_m8gqkb.png" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
       <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
@@ -205,31 +165,34 @@ function TechSplit() {
   );
 }
 
-const days = [
-  { label: "MON–THU", title: "Full Day", desc: "Morning Devotion. Academic sessions from 8:15am. Two supervised breaks. Applied technology and vocational sessions in the afternoon. School closes at 4:30pm.", color: BLUE },
-  { label: "WEDNESDAY", title: "Fellowship + Sports", desc: "Academic morning as usual. Whole-school Fellowship at 12:40pm. Sports Activity for all students in the afternoon. Faith and physical wellbeing — in one day.", color: "#7c3aed" },
-  { label: "FRIDAY", title: "Enrichment & Leadership", desc: "Two academic periods, then Leadership & Enterprise, independent project work, Music & Performing Arts, and a weekly closing assembly. School closes at 2:30pm.", color: GOLD },
+const schedule = [
+  { time: "7:30am – 8:30am", title: "Morning Devotion, Character Formation & Assembly", color: "#7c3aed" },
+  { time: "8:30am – 2:00pm", title: "Protected Academic Sessions", note: "7 periods × 45 minutes", color: BLUE },
+  { time: "2:00pm – 2:15pm", title: "Break & Transition", color: "#94a3b8" },
+  { time: "2:15pm – 4:00pm", title: "STEM, Applied Design, Leadership & Enterprise Sessions", color: GOLD },
 ];
 
-function DayCard({ d, index, iv }) {
-  const [hov, setHov] = useState(false);
+function ScheduleRow({ s, index, iv, last }) {
   return (
     <div
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+      className="schedRow"
       style={{
-        background: hov ? BLUE : G50,
-        borderRadius: 20, padding: "44px 36px",
-        border: `1px solid ${hov ? BLUE : G100}`,
+        display: "grid", gridTemplateColumns: "220px 1fr", gap: 24, alignItems: "center",
+        padding: "24px 28px",
+        borderBottom: last ? "none" : `1px solid ${G100}`,
         opacity: iv ? 1 : 0,
-        transform: iv ? (hov ? "translateY(-6px)" : "translateY(0)") : "translateY(25px)",
-        transition: `all .45s cubic-bezier(.16,1,.3,1) ${index * .12}s`,
-        position: "relative", overflow: "hidden", cursor: "default",
-        boxShadow: hov ? "0 20px 60px rgba(26,35,90,.18)" : "none",
+        transform: iv ? "translateX(0)" : "translateX(-16px)",
+        transition: `all .5s cubic-bezier(.16,1,.3,1) ${index * .08}s`,
+        cursor: "default",
       }}>
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, background: d.color, transform: hov ? "scaleX(1)" : "scaleX(.4)", transformOrigin: "left", transition: "transform .4s ease" }} />
-      <div style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: hov ? GOLD : d.color, letterSpacing: 2, marginBottom: 10, transition: "color .3s" }}>{d.label}</div>
-      <h3 style={{ fontFamily: HEADING, fontSize: 24, color: hov ? WHITE : BLUE, marginBottom: 16, transition: "color .3s" }}>{d.title}</h3>
-      <p style={{ fontFamily: BODY, fontSize: 16, color: hov ? "rgba(255,255,255,.8)" : G600, lineHeight: 1.75, transition: "color .3s" }}>{d.desc}</p>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span style={{ width: 4, height: 28, borderRadius: 2, background: s.color, flexShrink: 0 }} />
+        <span style={{ fontFamily: BODY, fontSize: 15, fontWeight: 700, color: BLUE, letterSpacing: .3 }}>{s.time}</span>
+      </div>
+      <div>
+        <div style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.6 }}>{s.title}</div>
+        {s.note && <div style={{ fontFamily: BODY, fontSize: 13, color: GOLD, fontWeight: 700, marginTop: 4, letterSpacing: .5 }}>{s.note}</div>}
+      </div>
     </div>
   );
 }
@@ -242,9 +205,58 @@ function SchoolDay() {
         <div style={{ textAlign: "center", marginBottom: 56 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE SCHOOL DAY</span>
           <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 16 }}>Structured. Purposeful. <span className="shimmer-text">No wasted hours.</span></h2>
+          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, maxWidth: 640, margin: "0 auto" }}>Academic hours are fully protected. STEM and enterprise sessions run every afternoon. This extended day model is one of our key differentiators.</p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 28 }} className="sdGrid">
-          {days.map((d, i) => <DayCard key={i} d={d} index={i} iv={iv} />)}
+        <div style={{ maxWidth: 900, margin: "0 auto", background: WHITE, borderRadius: 20, border: `1px solid ${G100}`, overflow: "hidden", boxShadow: "0 2px 16px rgba(0,0,0,.04)" }}>
+          {schedule.map((s, i) => <ScheduleRow key={i} s={s} index={i} iv={iv} last={i === schedule.length - 1} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const outcomes = [
+  "Strong mastery of all NERDC-required academic subjects",
+  "Ability to write structured, independent code",
+  "Foundational electronics and engineering understanding",
+  "Digital fluency: Microsoft tools, Google Workspace, Canva, Adobe and AI tools",
+  "Functional competence in Mandarin",
+  "Practical competence in Furniture or Fashion Design",
+  "Ability to identify a problem and propose a structured solution",
+  "Confidence to present ideas publicly",
+  "Functional competence in at least one musical instrument",
+  "Demonstrated Christian character and disciplined conduct",
+];
+
+function OutcomeItem({ text, index, iv }) {
+  return (
+    <div
+      style={{
+        display: "flex", gap: 14, alignItems: "flex-start",
+        padding: "18px 20px",
+        opacity: iv ? 1 : 0,
+        transform: iv ? "translateY(0)" : "translateY(16px)",
+        transition: `all .45s cubic-bezier(.16,1,.3,1) ${index * .05}s`,
+        cursor: "default",
+      }}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><path d="M20 6 9 17l-5-5"/></svg>
+      <span style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.65 }}>{text}</span>
+    </div>
+  );
+}
+
+function Outcomes() {
+  const [ref, iv] = useInView();
+  return (
+    <section style={{ background: G50, padding: "0 40px 100px" }}>
+      <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>BY JSS3 (YEAR 9)</span>
+          <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,42px)", color: BLUE, marginTop: 12, marginBottom: 16 }}>What your child will <span className="shimmer-text">graduate with.</span></h2>
+          <p style={{ fontFamily: BODY, fontSize: 16, color: G600, maxWidth: 620, margin: "0 auto" }}>Not a list of aspirations. A list of things every Creators DigiTech student will be able to demonstrate.</p>
+        </div>
+        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }} className="outGrid">
+          {outcomes.map((o, i) => <OutcomeItem key={i} text={o} index={i} iv={iv} />)}
         </div>
       </div>
     </section>
@@ -258,13 +270,15 @@ export default function Academics() {
       title="Your child will understand."
       titleAccent="Not just pass."
       subtitle="Every subject. Every lesson. Every day — your child must be able to explain what they learned, not just repeat it."
-      bgImage="/images/academics-hero.jpg"
+      minHeight="100vh"
+      bgImage="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656368/ChatGPT_Image_Aug_1_2026_05_15_53_PM_itfdyz.png"
     />
     <Standard />
     <ClassroomSplit />
     <Curriculum />
     <TechSplit />
     <SchoolDay />
+    <Outcomes />
     <CtaStrip heading="Want to see this" accent="in action?" subtitle="Book a school visit and see how a Creators DigiTech lesson feels different." buttonText="Book a School Visit" buttonTo="/contact" />
   </>);
 }

@@ -14,6 +14,29 @@ export function useInView(threshold = 0.15) {
   return [ref, inView];
 }
 
+/* Scale.com-style scroll reveal for a section and its children.
+   Returns [ref, inView, reveal] where reveal(i) produces the staggered
+   blur→sharp fade-up style for the i-th child. Signature slow spring easing;
+   respects prefers-reduced-motion (no transform/blur, instant opacity). */
+export function useStaggerInView(threshold = 0.15, { step = 0.09, distance = 34, blur = 8 } = {}) {
+  const [ref, inView] = useInView(threshold);
+  const reduced = typeof window !== "undefined"
+    && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  const reveal = (i = 0) => {
+    if (reduced) return { opacity: inView ? 1 : 0, transition: "opacity .4s ease" };
+    return {
+      opacity: inView ? 1 : 0,
+      transform: inView ? "translateY(0)" : `translateY(${distance}px)`,
+      filter: inView ? "blur(0)" : `blur(${blur}px)`,
+      transition: `opacity .8s cubic-bezier(.16,1,.3,1) ${i * step}s, transform .8s cubic-bezier(.16,1,.3,1) ${i * step}s, filter .8s cubic-bezier(.16,1,.3,1) ${i * step}s`,
+      willChange: "opacity, transform, filter",
+    };
+  };
+
+  return [ref, inView, reveal];
+}
+
 export function useCounter(end, duration = 2000) {
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);

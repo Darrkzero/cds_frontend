@@ -9,8 +9,8 @@ function QuoteStrip() {
   return (
     <section style={{ background:GOLD, padding:"40px 40px", textAlign:"center" }}>
       <div style={{ maxWidth:800, margin:"0 auto" }}>
-        <blockquote style={{ fontFamily:HEADING, fontSize:"clamp(18px,2.2vw,26px)", color:BLUE_D, fontStyle:"italic", lineHeight:1.5, marginBottom:8 }}>"The future rewards ability, not memorisation."</blockquote>
-        <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:BLUE_D, letterSpacing:1.5, opacity:.7 }}>— CREATORS DIGITECH SCHOOL</span>
+        <blockquote style={{ fontFamily:HEADING, fontSize:"clamp(18px,2.2vw,26px)", color:WHITE, fontStyle:"italic", lineHeight:1.5, marginBottom:8 }}>"The future rewards ability, not memorisation."</blockquote>
+        <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:WHITE, letterSpacing:1.5, opacity:.7 }}>— CREATORS DIGITECH SCHOOL</span>
       </div>
     </section>
   );
@@ -19,7 +19,7 @@ function QuoteStrip() {
 function OurStory() {
   const [ref,iv]=useInView();
   return (
-    <section ref={ref} style={{ display:"grid", gridTemplateColumns:"1fr 1fr", minHeight:560 }} className="stGrid">
+    <section ref={ref} style={{ display:"grid", gridTemplateColumns:"1fr 1.3fr", minHeight:560 }} className="stGrid">
       {/* Left — text */}
       <div style={{ padding:"15vh 8vw", display:"flex", flexDirection:"column", justifyContent:"center", background:WHITE, opacity:iv?1:0, transform:iv?"translateX(0)":"translateX(-30px)", transition:"all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR STORY</span>
@@ -32,12 +32,7 @@ function OurStory() {
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position:"relative", minHeight:480, background:G50, opacity:iv?1:0, transition:"opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="/images/about-story.jpg" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
-        {/* placeholder shown when image is missing */}
-        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8, border:`2px dashed ${G100}`, pointerEvents:"none" }}>
-          <div style={{ fontFamily:BODY, fontSize:13, color:G600, fontWeight:600 }}>School photo</div>
-          <div style={{ fontFamily:BODY, fontSize:12, color:"#aaa" }}>Place image at /public/images/about-story.jpg</div>
-        </div>
+        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656373/ChatGPT_Image_Aug_2_2026_07_37_36_AM_pszcja.png" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
       </div>
     </section>
   );
@@ -118,8 +113,8 @@ function AtAGlance() {
   const [ref,iv]=useInView();
   const facts=[
     {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>,label:"Location",value:"No. 55 Airport Road, Rukpoku, Port Harcourt, Rivers State, Nigeria."},
-    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>,label:"Opening",value:"September 2026. JSS1 and JSS2. Classes strictly capped at 15 students each."},
-    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>,label:"School Hours",value:<>Mon–Thu: 7:30am–4:30pm.<br/>Friday: 7:30am–2:30pm.<br/>Devotion at 7:30am sharp.</>},
+    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>,label:"Opening",value:"September 2026. JSS1 and JSS2. Classes strictly capped at 20 students each."},
+    {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>,label:"School Hours",value:<>Mon–Fri: 7:30am–4:00pm.<br/>Devotion at 7:30am sharp.<br/>Academic hours are fully protected.</>},
   ];
   return (
     <section style={{ background:WHITE, padding:"100px 40px" }}>
@@ -138,7 +133,7 @@ function AtAGlance() {
 
 export default function About() {
   return (<>
-    <PageHero breadcrumb="About Us" title="Not another school." titleAccent="A different kind." subtitle="Built for one purpose — to produce young Nigerians who are academically strong, technologically capable, enterprise-aware, and grounded in unshakeable Christian character." minHeight="100vh" bgImage="/images/about-hero.jpg" />
+    <PageHero breadcrumb="About Us" title="Not another school." titleAccent="A different kind." subtitle="Built for one purpose — to produce young Nigerians who are academically strong, technologically capable, enterprise-aware, and grounded in unshakeable Christian character." minHeight="100vh" bgImage="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656395/ChatGPT_Image_Aug_1_2026_01_55_33_PM_rjalba.png" />
     <QuoteStrip />
     <OurStory />
     <VisionMission />
