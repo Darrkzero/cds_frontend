@@ -47,13 +47,13 @@ export default function Contact() {
   const lS = { fontFamily:BODY, fontSize:12, fontWeight:700, color:G600, letterSpacing:1, display:"block", marginBottom:6 };
 
   return (
-    <section style={{ background:G50, padding:"80px 40px" }}>
+    <section style={{ background:G50, padding:"clamp(44px,6.7vw,80px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth:1400, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1fr", gap:48, alignItems:"start", opacity:iv?1:0, transform:iv?"translateY(0)":"translateY(30px)", transition:"all 1.2s cubic-bezier(.16,1,.3,1)" }} className="cGrid">
 
         {/* LEFT — Enquiry Form */}
-        <div style={{ background:WHITE, borderRadius:20, padding:"40px 36px", border:`1px solid ${G100}`, boxShadow:"0 4px 24px rgba(0,0,0,.04)" }}>
+        <div style={{ background:WHITE, borderRadius:20, padding:"clamp(28px,3.3vw,40px) clamp(20px,3.0vw,36px)", border:`1px solid ${G100}`, boxShadow:"0 4px 24px rgba(0,0,0,.04)" }}>
           {sent ? (
-            <div style={{ textAlign:"center", padding:"60px 20px" }}>
+            <div style={{ textAlign:"center", padding:"clamp(33px,5.0vw,60px) 20px" }}>
               <div style={{ fontSize:48, marginBottom:16 }}>✅</div>
               <h3 style={{ fontFamily:HEADING, fontSize:22, color:BLUE, marginBottom:8 }}>Message sent!</h3>
               <p style={{ fontFamily:BODY, fontSize:15, color:G600 }}>We'll be in touch within 24 hours.</p>

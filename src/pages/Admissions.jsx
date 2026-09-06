@@ -24,7 +24,7 @@ function NextSteps() {
   const [btnHov, setBtnHov] = useState(false);
   const [applyHov, setApplyHov] = useState(false);
   return (
-    <div className="ntPanel" style={{ background: G50, borderRadius: 20, padding: "60px 64px", border: `1px solid ${G100}` }}>
+    <div className="ntPanel" style={{ background: G50, borderRadius: 20, padding: "clamp(33px,5.0vw,60px) clamp(20px,5.3vw,64px)", border: `1px solid ${G100}` }}>
       <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3vw,38px)", fontWeight: 800, marginBottom: 28, lineHeight: 1.15 }}>
         <span style={{ color: GOLD }}>Next</span> <span style={{ color: BLUE }}>Steps</span>
       </h2>
@@ -59,7 +59,7 @@ function NextSteps() {
 
       <Link to="/contact"
         onMouseEnter={() => setApplyHov(true)} onMouseLeave={() => setApplyHov(false)}
-        style={{ display: "inline-block", marginTop: 30, background: applyHov ? "#0f1e55" : BLUE, color: WHITE, padding: "15px 40px", borderRadius: 8, fontFamily: BODY, fontSize: 14, fontWeight: 700, letterSpacing: .3, textDecoration: "none", transition: "background .25s ease" }}>
+        style={{ display: "inline-block", marginTop: 30, background: applyHov ? "#0f1e55" : BLUE, color: WHITE, padding: "15px clamp(20px,3.3vw,40px)", borderRadius: 8, fontFamily: BODY, fontSize: 14, fontWeight: 700, letterSpacing: .3, textDecoration: "none", transition: "background .25s ease" }}>
         Apply now
       </Link>
     </div>
@@ -109,12 +109,12 @@ function EnquiryForm() {
   const blur = e => (e.target.style.borderColor = G100);
 
   return (
-    <div className="ntPanel" style={{ background: "#FDFAF2", borderRadius: 20, padding: "60px 64px", border: "1px solid rgba(187,139,28,.18)" }}>
+    <div className="ntPanel" style={{ background: "#FDFAF2", borderRadius: 20, padding: "clamp(33px,5.0vw,60px) clamp(20px,5.3vw,64px)", border: "1px solid rgba(187,139,28,.18)" }}>
       <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3vw,38px)", fontWeight: 800, color: GOLD, textAlign: "center", marginBottom: 12 }}>Admissions</h2>
       <p style={{ fontFamily: BODY, fontSize: 15, color: G600, textAlign: "center", marginBottom: 32 }}>Request information or schedule your visit now.</p>
 
       {sent ? (
-        <div style={{ textAlign: "center", padding: "48px 20px" }}>
+        <div style={{ textAlign: "center", padding: "clamp(28px,4.0vw,48px) 20px" }}>
           <div style={{ fontSize: 44, marginBottom: 14 }}>✅</div>
           <h3 style={{ fontFamily: HEADING, fontSize: 21, color: BLUE, marginBottom: 8 }}>Enquiry sent!</h3>
           <p style={{ fontFamily: BODY, fontSize: 15, color: G600 }}>Our admissions team will be in touch within 24 hours.</p>
@@ -160,7 +160,7 @@ function EnquiryForm() {
 function HowToApply() {
   const [ref, iv] = useInView();
   return (
-    <section className="secPad" style={{ background: WHITE, padding: "56px 28px 100px" }}>
+    <section className="secPad" style={{ background: WHITE, padding: "clamp(31px,4.7vw,56px) clamp(17px,2.3vw,28px) clamp(55px,8.3vw,100px)" }}>
       <div ref={ref} style={{ maxWidth: 1660, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>HOW TO APPLY</span>
@@ -184,7 +184,7 @@ function AdmissionsSplit() {
         <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656379/ChatGPT_Image_Aug_1_2026_07_08_33_PM_lywpio.png" alt="Admissions at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
-      <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
+      <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
         <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE PROCESS</span>
         <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 24, lineHeight: 1.2 }}>Built around <span className="shimmer-text">your child.</span></h2>
         <div style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85 }}>
@@ -256,7 +256,7 @@ function KeyDetails() {
     },
   ];
   return (
-    <section className="secPad" style={{ background: WHITE, padding: "100px 40px" }}>
+    <section className="secPad" style={{ background: WHITE, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 56 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>KEY DETAILS</span>
@@ -272,11 +272,11 @@ function KeyDetails() {
 
 function FinalCta() {
   return (
-    <section className="secPad" style={{ background: `linear-gradient(135deg,${BLUE},${BLUE_DD})`, padding: "80px 40px", textAlign: "center" }}>
+    <section className="secPad" style={{ background: `linear-gradient(135deg,${BLUE},${BLUE_DD})`, padding: "clamp(44px,6.7vw,80px) clamp(20px,3.3vw,40px)", textAlign: "center" }}>
       <div style={{ maxWidth: 700, margin: "0 auto" }}>
         <h2 style={{ fontFamily: HEADING, fontSize: "clamp(26px,3vw,38px)", color: WHITE, marginBottom: 16 }}>Spaces are limited <span className="shimmer-text">and will not wait.</span></h2>
         <p style={{ fontFamily: BODY, fontSize: 16, color: "rgba(255,255,255,.6)", marginBottom: 36 }}>Contact us today to begin your child's application.</p>
-        <Link to="/contact" className="btn-shine lift" style={{ fontFamily: BODY, fontWeight: 700, fontSize: 14, background: GOLD, color: WHITE, padding: "16px 40px", borderRadius: 8, textDecoration: "none", border: `2px solid ${GOLD}`, display: "inline-block", boxShadow: "0 8px 24px rgba(187,139,28,.3)" }}>Contact Admissions →</Link>
+        <Link to="/contact" className="btn-shine lift" style={{ fontFamily: BODY, fontWeight: 700, fontSize: 14, background: GOLD, color: WHITE, padding: "16px clamp(20px,3.3vw,40px)", borderRadius: 8, textDecoration: "none", border: `2px solid ${GOLD}`, display: "inline-block", boxShadow: "0 8px 24px rgba(187,139,28,.3)" }}>Contact Admissions →</Link>
       </div>
     </section>
   );

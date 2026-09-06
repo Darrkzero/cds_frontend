@@ -23,12 +23,12 @@ const socials = [
 
 export default function TopBar() {
   return (
-    <div style={{ background: BLUE_DD, color: GOLD_P, fontSize: 13, padding: "7px 0", borderBottom: `1px solid ${BLUE_D}` }}>
-      <div style={{ maxWidth: 1920, margin: "0 auto", padding: "0 40px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-        <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
-          <span style={{ fontFamily: BODY }}>📞 08169563758</span>
-          <span style={{ fontFamily: BODY }}>✉️ info@creatorsdigitechschool.com</span>
-          <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+    <div className="tbBar" style={{ background: BLUE_DD, color: GOLD_P, fontSize: 13, padding: "7px 0", borderBottom: `1px solid ${BLUE_D}` }}>
+      <div className="tbInner" style={{ maxWidth: 1920, margin: "0 auto", padding: "0 clamp(20px,3.3vw,40px)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+        <div className="tbGroup" style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
+          <a className="tbPhone" href="tel:08169563758" style={{ fontFamily: BODY, color: "inherit", textDecoration: "none", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", minHeight: 32 }}>📞 08169563758</a>
+          <a className="tbEmail" href="mailto:info@creatorsdigitechschool.com" style={{ fontFamily: BODY, color: "inherit", textDecoration: "none", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", minHeight: 32 }}>✉️ info@creatorsdigitechschool.com</a>
+          <div className="tbSocials" style={{ display: "flex", gap: 14, alignItems: "center" }}>
             {socials.map((s, i) => (
               <a
                 key={i}
@@ -37,7 +37,7 @@ export default function TopBar() {
                 title={s.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: s.color, display: "inline-flex", opacity: 0.9, transition: "opacity .2s" }}
+                style={{ color: s.color, display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 32, minHeight: 32, opacity: 0.9, transition: "opacity .2s" }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = 1)}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = 0.9)}
               >

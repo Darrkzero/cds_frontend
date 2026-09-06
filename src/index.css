@@ -8,11 +8,17 @@
   padding: 0;
 }
 
-body {
+html, body {
   overflow-x: hidden;
   background: #0C1545;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* `clip` contains stray transforms without creating a scroll container,
+   which `hidden` would - that breaks position:sticky (the director photo). */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
 }
 
 @keyframes pulse {
@@ -256,6 +262,13 @@ body {
   .dNav  { display: none !important; }
   .mTog  { display: flex !important; }
 
+  /* Header height is at a premium on a phone: one compact line only. */
+  .tbBar     { font-size: 12px !important; padding: 5px 0 !important; }
+  .tbInner   { padding: 0 16px !important; }
+  .tbGroup   { gap: 14px !important; flex-wrap: nowrap !important; }
+  .tbEmail   { display: none !important; }
+  .navInner  { padding: 0 16px !important; }
+
   .hGrid     { grid-template-columns: 1fr !important; }
   .hVis      { display: none !important; }
   .dGrid     { grid-template-columns: 1fr !important; }
@@ -275,9 +288,9 @@ body {
   .pillarCard { grid-template-columns: 1fr !important; }
   .htGrid    { grid-template-columns: 1fr !important; }
   .htaGrid   { grid-template-columns: 1fr !important; }
-  .ntPanel   { padding: 40px 26px !important; }
+  .htaGrid > *, .pGrid > *, .kdGrid > *, .acGrid > *,
+  .agGrid > *, .vmGrid > *, .outGrid > * { min-width: 0; }
   .dwGrid    { grid-template-columns: 1fr !important; }
-  .secPad    { padding: 60px 20px !important; }
   .pageHero { min-height: 560px !important; padding: 72px 24px; }
   .pageHeroOverlay { background: linear-gradient(90deg, rgba(7, 16, 48, .68), rgba(255, 255, 255, .04)); }
   .pageHeroEyebrow { margin-bottom: 20px; font-size: 11px; letter-spacing: .2em; }
@@ -288,10 +301,15 @@ body {
 @media (max-width: 480px) {
   .detailCardEmail { flex-direction: column !important; gap: 12px !important; }
   .efRow { grid-template-columns: 1fr !important; }
+  .sGrid { grid-template-columns: 1fr !important; }
+  .tbBar { font-size: 11.5px !important; }
+  .tbGroup { gap: 10px !important; }
   .detailCardEmailValue { font-size: 13px !important; letter-spacing: -.25px; }
 }
 
 /* ── Heading weights — Nunito ExtraBold for all headings ── */
+.ntPanel a, .detailCard, .tbPhone { overflow-wrap: anywhere; }
+
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Nunito', sans-serif;
   font-weight: 800;

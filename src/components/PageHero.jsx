@@ -20,7 +20,7 @@ export default function PageHero({
 
   if (light) {
     return (
-      <section ref={ref} style={{ background: G50, padding: "80px 40px 64px", textAlign: "center" }}>
+      <section ref={ref} style={{ background: G50, padding: "clamp(44px,6.7vw,80px) clamp(20px,3.3vw,40px) clamp(35px,5.3vw,64px)", textAlign: "center" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <span
             className="pageHeroEyebrow"

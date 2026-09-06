@@ -69,7 +69,7 @@ function PillarCard({ p, index }) {
   const bg = index % 4 < 2 ? WHITE : G50;
 
   const textPanel = (
-    <div style={{ padding: "15vh 8vw", background: bg, display: "flex", flexDirection: "column", justifyContent: "center", opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : isEven ? "translateX(-30px)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
+    <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", background: bg, display: "flex", flexDirection: "column", justifyContent: "center", opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : isEven ? "translateX(-30px)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
       <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
         <span style={{ fontFamily: BODY, fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: WHITE, background: p.color, padding: "4px 14px", borderRadius: 20 }}>Pillar {p.num}</span>
       </div>

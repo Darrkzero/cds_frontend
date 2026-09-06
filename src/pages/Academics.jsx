@@ -72,7 +72,7 @@ function TrackCard({ t, index, iv }) {
         }
       </div>
       {/* card content */}
-      <div style={{ padding: "28px 32px 36px" }}>
+      <div style={{ padding: "28px clamp(19px,2.7vw,32px) clamp(28px,3.0vw,36px)" }}>
         <div style={{ color: hov ? WHITE : GOLD, marginBottom: 16, transition: "color .3s" }}>{t.icon}</div>
         <h3 style={{ fontFamily: HEADING, fontSize: 20, color: hov ? WHITE : BLUE, marginBottom: 12, transition: "color .3s" }}>{t.title}</h3>
         <p style={{ fontFamily: BODY, fontSize: 14, color: hov ? "rgba(255,255,255,.8)" : G600, lineHeight: 1.7, transition: "color .3s" }}>{t.desc}</p>
@@ -84,7 +84,7 @@ function TrackCard({ t, index, iv }) {
 function Standard() {
   const [ref, iv] = useInView();
   return (
-    <section style={{ background: WHITE, padding: "100px 40px" }}>
+    <section style={{ background: WHITE, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 64 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE ACADEMIC STANDARD</span>
@@ -104,7 +104,7 @@ function ClassroomSplit() {
   return (
     <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", minHeight: 560 }} className="stGrid">
       {/* Left — text */}
-      <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(-30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
+      <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display: "flex", flexDirection: "column", justifyContent: "center", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(-30px)", transition: "all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>INSIDE THE CLASSROOM</span>
         <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 24, lineHeight: 1.2 }}>A lesson here looks different.</h2>
         <div style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85 }}>
@@ -124,7 +124,7 @@ function Curriculum() {
   const [ref, iv] = useInView();
   const [imgErr, setImgErr] = useState(false);
   return (
-    <section style={{ background: WHITE, padding: "100px 40px" }}>
+    <section style={{ background: WHITE, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ maxWidth: 700, marginBottom: 40 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE CURRICULUM</span>
@@ -153,7 +153,7 @@ function TechSplit() {
         <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656381/ChatGPT_Image_Aug_1_2026_02_12_16_PM_m8gqkb.png" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
-      <div style={{ padding: "15vh 8vw", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
+      <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>
         <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>TECHNOLOGY & VOCATIONAL</span>
         <h2 style={{ fontFamily: HEADING, fontSize: "clamp(28px,3.5vw,40px)", color: BLUE, marginTop: 12, marginBottom: 24, lineHeight: 1.2 }}>Built with real hands. <span className="shimmer-text">Proved with real work.</span></h2>
         <div style={{ fontFamily: BODY, fontSize: 16, color: G600, lineHeight: 1.85 }}>
@@ -200,7 +200,7 @@ function ScheduleRow({ s, index, iv, last }) {
 function SchoolDay() {
   const [ref, iv] = useInView();
   return (
-    <section style={{ background: G50, padding: "100px 40px" }}>
+    <section style={{ background: G50, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 56 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>THE SCHOOL DAY</span>
@@ -248,7 +248,7 @@ function OutcomeItem({ text, index, iv }) {
 function Outcomes() {
   const [ref, iv] = useInView();
   return (
-    <section style={{ background: G50, padding: "0 40px 100px" }}>
+    <section style={{ background: G50, padding: "0 clamp(20px,3.3vw,40px) clamp(55px,8.3vw,100px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>BY JSS3 (YEAR 9)</span>

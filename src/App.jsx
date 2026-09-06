@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import TopBar from "./components/TopBar";
 import Navbar from "./components/Navbar";
@@ -38,6 +38,23 @@ function Layout() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
+  // The header is fixed, so a spacer has to reserve exactly its height.
+  // It is not a constant: the top bar wraps to two or three lines on narrow
+  // screens, so measure it instead of guessing.
+  const headerRef = useRef(null);
+  const [headerH, setHeaderH] = useState(115);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const measure = () => setHeaderH(el.getBoundingClientRect().height);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
+
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handler);
@@ -54,12 +71,12 @@ function Layout() {
     }}>
       <ScrollToTop />
       <ScrollProgress />
-      <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000 }}>
+      <div ref={headerRef} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000 }}>
         <TopBar />
         <Navbar scrolled={scrolled} />
       </div>
-      {/* spacer: TopBar ~35px + Navbar 80px/64px */}
-      <div style={{ height: scrolled ? 99 : 115 }} />
+      {/* spacer matches the measured header height, at every breakpoint */}
+      <div style={{ height: headerH }} />
 
       {/* key on pathname → re-mounts and replays the entrance animation per page */}
       <div key={pathname} className="page-enter">

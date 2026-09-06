@@ -33,8 +33,8 @@ export default function Navbar({ scrolled }) {
       boxShadow: scrolled ? "0 2px 20px rgba(0,0,0,0.08)" : "none",
       transition: "all .3s",
     }}>
-      <div style={{
-        maxWidth: 1920, margin: "0 auto", padding: "0 40px",
+      <div className="navInner" style={{
+        maxWidth: 1920, margin: "0 auto", padding: "0 clamp(20px,3.3vw,40px)",
         display: "flex", alignItems: "center", justifyContent: "space-between",
         height: scrolled ? 64 : 80, transition: "height .3s",
       }}>
@@ -75,7 +75,7 @@ export default function Navbar({ scrolled }) {
 
         {/* Mobile toggle */}
         <button onClick={() => setMobileOpen(!mobileOpen)} className="mTog"
-          style={{ display: "none", background: "none", border: "none", cursor: "pointer", flexDirection: "column", gap: 5, padding: 8 }}>
+          style={{ display: "none", background: "none", border: "none", cursor: "pointer", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 5, padding: 8, minWidth: 44, minHeight: 44, marginRight: -8 }} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
           {[0, 1, 2].map((j) => (
             <span key={j} style={{
               width: 24, height: 2.5, background: BLUE, borderRadius: 2, transition: ".3s",
@@ -88,11 +88,11 @@ export default function Navbar({ scrolled }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="mMenu" style={{ background: WHITE, borderTop: `1px solid ${G100}`, padding: "16px 40px" }}>
+        <div className="mMenu" style={{ background: WHITE, borderTop: `1px solid ${G100}`, padding: "8px 20px 16px" }}>
           {NAV_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} onClick={() => setMobileOpen(false)}
               style={({ isActive }) => ({
-                display: "block", padding: "12px 0",
+                display: "block", padding: "14px 2px",
                 color: isActive ? GOLD : G700,
                 textDecoration: "none", fontFamily: BODY,
                 fontWeight: 600, fontSize: 15,

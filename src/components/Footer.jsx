@@ -14,7 +14,7 @@ const PAGE_LINKS = [
 export default function Footer() {
   const linkColor = "rgba(255,255,255,.6)";
   return (
-    <footer style={{ background: BLUE_DD, padding: "64px 40px 32px", color: linkColor }}>
+    <footer style={{ background: BLUE_DD, padding: "clamp(35px,5.3vw,64px) clamp(20px,3.3vw,40px) clamp(28px,2.7vw,32px)", color: linkColor }}>
       <div style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 1fr 1.5fr", gap: 48, marginBottom: 48 }} className="fGrid">
           {/* Brand */}
@@ -23,7 +23,7 @@ export default function Footer() {
               <img src={logo} alt="CDS" style={{ height: 44, width: "auto" }} />
               <div>
                 <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 14, color: WHITE }}>Creators DigiTech School</div>
-                <div style={{ fontFamily: BODY, fontSize: 10, color: GOLD, letterSpacing: 2 }}>PORT HARCOURT, RIVERS STATE</div>
+                <div style={{ fontFamily: BODY, fontSize: 11, color: GOLD, letterSpacing: 1.5 }}>PORT HARCOURT, RIVERS STATE</div>
               </div>
             </div>
             <p style={{ fontFamily: BODY, fontSize: 13, lineHeight: 1.7, maxWidth: 340 }}>
@@ -36,7 +36,7 @@ export default function Footer() {
             <h4 style={{ fontFamily: BODY, fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: 2, marginBottom: 20 }}>PAGES</h4>
             {PAGE_LINKS.map((link) => (
               <NavLink key={link.to} to={link.to}
-                style={{ display: "block", fontFamily: BODY, fontSize: 13, color: linkColor, textDecoration: "none", marginBottom: 10, transition: "color .2s" }}
+                style={{ display: "block", fontFamily: BODY, fontSize: 13, color: linkColor, textDecoration: "none", padding: "9px 0", marginBottom: 2, transition: "color .2s" }}
                 onMouseEnter={(e) => e.target.style.color = GOLD}
                 onMouseLeave={(e) => e.target.style.color = linkColor}>
                 {link.label}

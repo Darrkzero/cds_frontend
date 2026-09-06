@@ -7,7 +7,7 @@ import logo from "../assets/logo.jpeg";
 
 function QuoteStrip() {
   return (
-    <section style={{ background:GOLD, padding:"40px 40px", textAlign:"center" }}>
+    <section style={{ background:GOLD, padding:"clamp(28px,3.3vw,40px) clamp(20px,3.3vw,40px)", textAlign:"center" }}>
       <div style={{ maxWidth:800, margin:"0 auto" }}>
         <blockquote style={{ fontFamily:HEADING, fontSize:"clamp(18px,2.2vw,26px)", color:WHITE, fontStyle:"italic", lineHeight:1.5, marginBottom:8 }}>"The future rewards ability, not memorisation."</blockquote>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:WHITE, letterSpacing:1.5, opacity:.7 }}>— CREATORS DIGITECH SCHOOL</span>
@@ -21,7 +21,7 @@ function OurStory() {
   return (
     <section ref={ref} style={{ display:"grid", gridTemplateColumns:"1fr 1.3fr", minHeight:560 }} className="stGrid">
       {/* Left — text */}
-      <div style={{ padding:"15vh 8vw", display:"flex", flexDirection:"column", justifyContent:"center", background:WHITE, opacity:iv?1:0, transform:iv?"translateX(0)":"translateX(-30px)", transition:"all .8s cubic-bezier(.16,1,.3,1)" }}>
+      <div style={{ padding:"clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display:"flex", flexDirection:"column", justifyContent:"center", background:WHITE, opacity:iv?1:0, transform:iv?"translateX(0)":"translateX(-30px)", transition:"all .8s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR STORY</span>
         <h2 style={{ fontFamily:HEADING, fontSize:"clamp(28px,3.5vw,40px)", color:BLUE, marginTop:12, marginBottom:24, lineHeight:1.2 }}>Born from a clear conviction.</h2>
         <div style={{ fontFamily:BODY, fontSize:16, color:G600, lineHeight:1.85 }}>
@@ -45,7 +45,7 @@ function VMCard({ label, icon, text, delay, iv }) {
       onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
       style={{
         background: hov ? BLUE : WHITE,
-        borderRadius:20, padding:"48px 44px",
+        borderRadius:20, padding:"clamp(28px,4.0vw,48px) clamp(20px,3.7vw,44px)",
         border:`1px solid ${hov ? BLUE : G100}`,
         opacity:iv?1:0, transform:iv?(hov?"translateY(-6px)":"translateY(0)"):"translateY(30px)",
         transition:`all .45s cubic-bezier(.16,1,.3,1) ${delay}s`,
@@ -67,7 +67,7 @@ function VisionMission() {
     {label:"MISSION", icon:<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 13V2l8 4-8 4"/><path d="M20.561 10.222a9 9 0 1 1-12.55-5.29"/><path d="M8.002 9.997a5 5 0 1 0 8.9 2.02"/></svg>, text:"To deliver a high-quality Christian secondary education that equips every student to convert knowledge into solutions, skills into opportunity, and ideas into lasting impact."},
   ];
   return (
-    <section style={{ background:`linear-gradient(160deg,${G50} 60%,rgba(187,139,28,.06))`, padding:"100px 40px", position:"relative", overflow:"hidden" }}>
+    <section style={{ background:`linear-gradient(160deg,${G50} 60%,rgba(187,139,28,.06))`, padding:"clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)", position:"relative", overflow:"hidden" }}>
       <div style={{ position:"absolute", top:-120, right:-120, width:400, height:400, borderRadius:"50%", background:`radial-gradient(circle,rgba(187,139,28,.07),transparent)`, pointerEvents:"none" }} />
       <div style={{ position:"absolute", bottom:-80, left:-80, width:300, height:300, borderRadius:"50%", background:`radial-gradient(circle,rgba(26,35,90,.05),transparent)`, pointerEvents:"none" }} />
       <div ref={ref} style={{ maxWidth:1400, margin:"0 auto", position:"relative" }}>
@@ -78,7 +78,7 @@ function VisionMission() {
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:32 }} className="vmGrid">
           {items.map((it,i) => <VMCard key={i} {...it} delay={i*.15} iv={iv} />)}
         </div>
-        <div style={{ marginTop:40, textAlign:"center", padding:"48px 32px", background:`linear-gradient(135deg,${BLUE},${BLUE_D})`, borderRadius:20, position:"relative", overflow:"hidden" }}>
+        <div style={{ marginTop:40, textAlign:"center", padding:"clamp(28px,4.0vw,48px) clamp(19px,2.7vw,32px)", background:`linear-gradient(135deg,${BLUE},${BLUE_D})`, borderRadius:20, position:"relative", overflow:"hidden" }}>
           <div style={{ position:"absolute", inset:0, opacity:.04, backgroundImage:"linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)", backgroundSize:"40px 40px" }} />
           <div style={{ fontFamily:HEADING, fontSize:"clamp(24px,3vw,40px)", color:WHITE, fontWeight:700, marginBottom:8, position:"relative" }}>Learn. <span className="shimmer-text">Create.</span> Transform.</div>
           <div style={{ fontFamily:BODY, fontSize:13, color:"rgba(255,255,255,.45)", letterSpacing:3, textTransform:"uppercase", position:"relative" }}>The Creators DigiTech School Pledge</div>
@@ -95,7 +95,7 @@ function GlanceCard({ icon, label, value, delay, iv }) {
       onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
       style={{
         background: hov ? BLUE : G50,
-        borderRadius:20, padding:"40px 32px",
+        borderRadius:20, padding:"clamp(28px,3.3vw,40px) clamp(19px,2.7vw,32px)",
         border:`1px solid ${hov ? BLUE : G100}`,
         opacity:iv?1:0, transform:iv?(hov?"translateY(-6px)":"translateY(0)"):"translateY(25px)",
         transition:`all .4s cubic-bezier(.16,1,.3,1) ${delay}s`,
@@ -117,7 +117,7 @@ function AtAGlance() {
     {icon:<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>,label:"School Hours",value:<>Mon–Fri: 7:30am–4:00pm.<br/>Devotion at 7:30am sharp.<br/>Academic hours are fully protected.</>},
   ];
   return (
-    <section style={{ background:WHITE, padding:"100px 40px" }}>
+    <section style={{ background:WHITE, padding:"clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth:1400, margin:"0 auto" }}>
         <div style={{ textAlign:"center", marginBottom:56 }}>
           <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>AT A GLANCE</span>

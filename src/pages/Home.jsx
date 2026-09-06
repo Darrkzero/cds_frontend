@@ -48,7 +48,7 @@ function Hero() {
         <div style={{ position:"absolute", left:0, right:0, height:"40%", background:"linear-gradient(180deg,transparent,rgba(245,230,200,.9),transparent)", animation:"sheen 3.5s ease-in-out infinite" }} />
       </div>
 
-      <div style={{ maxWidth:1920, margin:"0 auto", padding:"60px 40px", width:"100%", position:"relative", zIndex:2, display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, alignItems:"center" }} className="hGrid">
+      <div style={{ maxWidth:1920, margin:"0 auto", padding:"clamp(33px,5.0vw,60px) clamp(20px,3.3vw,40px)", width:"100%", position:"relative", zIndex:2, display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, alignItems:"center" }} className="hGrid">
 
         {/* Left — copy */}
         <div>
@@ -65,8 +65,8 @@ function Hero() {
           <p style={{ ...reveal(.25), fontFamily:BODY, fontSize:17, fontWeight:700, color:"rgba(255,255,255,.96)", lineHeight:1.7, marginBottom:40, maxWidth:540 }}>Cambridge-informed academics, compulsory coding, real skill-building, and a 6-year Leadership & Enterprise programme — in the heart of Port Harcourt.</p>
 
           <div style={{ ...reveal(.4), display:"flex", gap:16, flexWrap:"wrap" }}>
-            <Link to="/admissions" className="btn-shine lift" style={{ fontFamily:BODY, fontWeight:700, fontSize:14, background:GOLD, color:WHITE, padding:"16px 36px", borderRadius:8, textDecoration:"none", letterSpacing:.5, border:`2px solid ${GOLD}`, boxShadow:"0 8px 24px rgba(187,139,28,.35)" }}>Apply for Admission →</Link>
-            <Link to="/about" className="lift" style={{ fontFamily:BODY, fontWeight:600, fontSize:14, background:"transparent", color:WHITE, padding:"16px 36px", borderRadius:8, textDecoration:"none", border:"2px solid rgba(255,255,255,.25)", transition:"all .3s" }}>Discover the School</Link>
+            <Link to="/admissions" className="btn-shine lift" style={{ fontFamily:BODY, fontWeight:700, fontSize:14, background:GOLD, color:WHITE, padding:"16px clamp(20px,3.0vw,36px)", borderRadius:8, textDecoration:"none", letterSpacing:.5, border:`2px solid ${GOLD}`, boxShadow:"0 8px 24px rgba(187,139,28,.35)" }}>Apply for Admission →</Link>
+            <Link to="/about" className="lift" style={{ fontFamily:BODY, fontWeight:600, fontSize:14, background:"transparent", color:WHITE, padding:"16px clamp(20px,3.0vw,36px)", borderRadius:8, textDecoration:"none", border:"2px solid rgba(255,255,255,.25)", transition:"all .3s" }}>Discover the School</Link>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ function PillarCard({ p, style }) {
   const [hov, setHov] = useState(false);
   return (
     // Outer element owns the one-time scroll reveal (slow blur→sharp fade-up).
-    <Link to="/pillars" style={{ ...style, display: "block", textDecoration: "none" }}>
+    <Link to="/pillars" style={{ ...style, display: "flex", textDecoration: "none" }}>
       {/* Inner wrapper owns the hover interaction with its own snappy easing,
           so the lift never inherits the reveal's slow, staggered timing. */}
       <div
@@ -119,6 +119,8 @@ function PillarCard({ p, style }) {
           background: WHITE, borderRadius: 16,
           border: `1px solid ${hov ? p.c : G100}`,
           position: "relative", overflow: "hidden",
+          flex: 1, minWidth: 0,
+          display: "flex", flexDirection: "column",
           boxShadow: hov ? "0 22px 60px rgba(10,30,66,.14)" : "0 2px 8px rgba(0,0,0,.04)",
           transform: hov ? "translateY(-8px)" : "translateY(0)",
           transition: "transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s cubic-bezier(.16,1,.3,1), border-color .45s cubic-bezier(.16,1,.3,1)",
@@ -133,10 +135,10 @@ function PillarCard({ p, style }) {
           {/* accent bar grows from left on hover */}
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg,${p.c},${GOLD})`, transform: hov ? "scaleX(1)" : "scaleX(.35)", transformOrigin: "left", transition: "transform .5s cubic-bezier(.16,1,.3,1)" }} />
         </div>
-        <div style={{ padding: "28px 28px 32px" }}>
+        <div style={{ padding: "28px clamp(17px,2.3vw,28px) clamp(28px,2.7vw,32px)", flex: 1, display: "flex", flexDirection: "column" }}>
           <h3 style={{ fontFamily: HEADING, fontSize: 20, color: hov ? p.c : BLUE, marginBottom: 10, transition: "color .35s ease" }}>{p.title}</h3>
           <p style={{ fontFamily: BODY, fontSize: 14, color: G600, lineHeight: 1.7, marginBottom: 16 }}>{p.desc}</p>
-          <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: p.c, letterSpacing: .5, display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: p.c, letterSpacing: .5, display: "inline-flex", alignItems: "center", gap: 6, marginTop: "auto", alignSelf: "flex-start" }}>
             Learn more
             <span style={{ display: "inline-block", transform: hov ? "translateX(5px)" : "translateX(0)", transition: "transform .35s cubic-bezier(.16,1,.3,1)" }}>→</span>
           </span>
@@ -149,14 +151,14 @@ function PillarCard({ p, style }) {
 function PillarsSection() {
   const [ref, , reveal] = useStaggerInView();
   return (
-    <section style={{ background:G50, padding:"100px 40px" }}>
+    <section style={{ background:G50, padding:"clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth:1400, margin:"0 auto" }}>
         <div style={{ textAlign:"center", marginBottom:64 }}>
           <span style={{ ...reveal(0), display:"inline-block", fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>OUR SIX PILLARS</span>
           <h2 style={{ ...reveal(1), fontFamily:HEADING, fontSize:"clamp(28px,3.5vw,42px)", color:BLUE, marginTop:12, marginBottom:16 }}>Six pillars. <span style={{ color:GOLD }}>One purpose.</span></h2>
           <p style={{ ...reveal(2), fontFamily:BODY, fontSize:16, color:G600, maxWidth:540, margin:"0 auto" }}>Everything your child needs to become who they were made to be.</p>
         </div>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))", gap:24 }} className="pGrid">
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))", gridAutoRows:"1fr", gap:24 }} className="pGrid">
           {pillarsData.map((p,i) => (
             <PillarCard key={i} p={p} style={reveal(i + 3)} />
           ))}
@@ -170,7 +172,7 @@ function Stats() {
   const [c1,r1]=useCounter(6);const [c2,r2]=useCounter(54);const [c3,r3]=useCounter(6);
   const data=[{ref:r1,c:c1,l:"Core Pillars",s:"forming every student"},{ref:r2,c:c2,l:"Global Leaders",s:"studied across 6 years"},{ref:r3,c:c3,sx:" yrs",l:"Leadership Arc",s:"formation programme"}];
   return (
-    <section style={{ background:BLUE, padding:"72px 40px", position:"relative", overflow:"hidden" }}>
+    <section style={{ background:BLUE, padding:"clamp(40px,6.0vw,72px) clamp(20px,3.3vw,40px)", position:"relative", overflow:"hidden" }}>
       <div style={{ position:"absolute", inset:0, background:`linear-gradient(90deg,transparent,rgba(187,139,28,.05),transparent)` }} />
       <div style={{ maxWidth:1400, margin:"0 auto", display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:32, position:"relative" }} className="sGrid">
         {data.map((d,i) => <div key={i} ref={d.ref} style={{ textAlign:"center" }}><div style={{ fontFamily:HEADING, fontSize:"clamp(36px,4.5vw,52px)", fontWeight:700, color:GOLD }}>{d.c}{d.sx||""}</div><div style={{ fontFamily:BODY, fontSize:15, fontWeight:700, color:WHITE, marginTop:8 }}>{d.l}</div><div style={{ fontFamily:BODY, fontSize:13, color:"rgba(255,255,255,.5)", marginTop:4 }}>{d.s}</div></div>)}
@@ -183,7 +185,7 @@ function DirectorWelcome() {
   const [ref, iv] = useInView(0.1);
   const [imgErr, setImgErr] = useState(false);
   return (
-    <section style={{ background: WHITE, padding: "100px 40px" }}>
+    <section style={{ background: WHITE, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto", display: "grid", gridTemplateColumns: "580px 1fr", gap: 72, alignItems: "start", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="dwGrid">
 
         {/* Director photo */}
@@ -197,7 +199,7 @@ function DirectorWelcome() {
             ) : (
               <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1788617508/IMG-20260905-WA0003_yb6jds.jpg" alt="The Director" onError={() => setImgErr(true)} style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top", display: "block" }} />
             )}
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(10,30,66,.88))", padding: "60px 28px 28px" }}>
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(10,30,66,.88))", padding: "clamp(33px,5.0vw,60px) clamp(17px,2.3vw,28px) 28px" }}>
               <p style={{ fontFamily: BODY, fontSize: 16, fontStyle: "italic", color: WHITE, marginBottom: 4 }}>The Director</p>
               <p style={{ fontFamily: BODY, fontSize: 13, color: GOLD, letterSpacing: 1 }}>Creators DigiTech School</p>
             </div>
@@ -252,7 +254,7 @@ function HowWeTeach() {
     "Bi-weekly presentations on every student's record",
   ];
   return (
-    <section style={{ background: G50, padding: "100px 40px" }}>
+    <section style={{ background: G50, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px)" }}>
       <div ref={ref} style={{ maxWidth: 1320, margin: "0 auto", display: "grid", gridTemplateColumns: ".85fr 1.15fr", gap: 72, alignItems: "center", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }} className="htGrid">
         <div>
           <span style={{ fontFamily: BODY, fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 3, textTransform: "uppercase" }}>HOW WE TEACH</span>
@@ -284,7 +286,7 @@ function LeadershipEnterprise() {
   const [ref, iv] = useInView(0.1);
   const [imgErr, setImgErr] = useState(false);
   return (
-    <section style={{ background: WHITE, padding: "100px 40px 20px" }}>
+    <section style={{ background: WHITE, padding: "clamp(55px,8.3vw,100px) clamp(20px,3.3vw,40px) 20px" }}>
       <div ref={ref} style={{ maxWidth: 1400, margin: "0 auto", opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(30px)", transition: "all .9s cubic-bezier(.16,1,.3,1)" }}>
 
         <div style={{ textAlign: "center", marginBottom: 48 }}>
@@ -324,7 +326,7 @@ function Testimonials() {
   const [ref,iv]=useInView();
   useEffect(()=>{const t=setInterval(()=>setCur(c=>(c+1)%tData.length),6000);return()=>clearInterval(t)},[]);
   return (
-    <section style={{ background:WHITE, padding:"50px 40px 100px" }}>
+    <section style={{ background:WHITE, padding:"clamp(28px,4.2vw,50px) clamp(20px,3.3vw,40px) clamp(55px,8.3vw,100px)" }}>
       <div ref={ref} style={{ maxWidth:900, margin:"0 auto", textAlign:"center" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>PARENT VOICES</span>
         <h2 style={{ fontFamily:HEADING, fontSize:"clamp(26px,3vw,38px)", color:BLUE, marginTop:12, marginBottom:48 }}>What our families say</h2>
@@ -337,7 +339,7 @@ function Testimonials() {
           </div>)}
         </div>
         <div style={{ display:"flex", justifyContent:"center", gap:10, marginTop:32 }}>
-          {tData.map((_,i) => <button key={i} onClick={()=>setCur(i)} style={{ width:i===cur?32:10, height:10, borderRadius:5, border:"none", cursor:"pointer", background:i===cur?GOLD:G100, transition:"all .3s" }} />)}
+          {tData.map((_,i) => <button key={i} onClick={()=>setCur(i)} aria-label={`Go to testimonial ${i+1}`} style={{ width:44, height:44, padding:0, display:"inline-flex", alignItems:"center", justifyContent:"center", background:"none", border:"none", cursor:"pointer" }}><span style={{ display:"block", width:i===cur?32:10, height:10, borderRadius:5, background:i===cur?GOLD:G100, transition:"all .3s" }} /></button>)}
         </div>
       </div>
     </section>
@@ -347,15 +349,15 @@ function Testimonials() {
 function ContactCTA() {
   const [ref, iv] = useInView(0.1);
   return (
-    <section style={{ background:`linear-gradient(135deg,${BLUE},${BLUE_D})`, padding:"80px 40px", position:"relative", overflow:"hidden" }}>
+    <section style={{ background:`linear-gradient(135deg,${BLUE},${BLUE_D})`, padding:"clamp(44px,6.7vw,80px) clamp(20px,3.3vw,40px)", position:"relative", overflow:"hidden" }}>
       <div style={{ position:"absolute", inset:0, backgroundImage:`radial-gradient(circle at 80% 50%,rgba(187,139,28,.08),transparent 60%)` }} />
       <div ref={ref} style={{ maxWidth:700, margin:"0 auto", textAlign:"center", position:"relative", opacity:iv?1:0, transform:iv?"translateY(0)":"translateY(30px)", transition:"all .9s cubic-bezier(.16,1,.3,1)" }}>
         <span style={{ fontFamily:BODY, fontSize:13, fontWeight:700, color:GOLD, letterSpacing:3, textTransform:"uppercase" }}>GET IN TOUCH</span>
         <h2 style={{ fontFamily:HEADING, fontSize:"clamp(26px,3.5vw,40px)", color:WHITE, marginTop:12, marginBottom:16 }}>Discover everything we can <span style={{ color:GOLD }}>offer your family.</span></h2>
         <p style={{ fontFamily:BODY, fontSize:16, color:"rgba(255,255,255,.65)", lineHeight:1.8, marginBottom:40 }}>Enquire about September 2026 admissions, book a school visit, or simply learn more. We respond within 24 hours.</p>
         <div style={{ display:"flex", gap:16, justifyContent:"center", flexWrap:"wrap" }}>
-          <Link to="/contact" style={{ fontFamily:BODY, fontWeight:700, fontSize:14, background:GOLD, color:WHITE, padding:"16px 36px", borderRadius:8, textDecoration:"none", letterSpacing:.5 }}>Get in Touch →</Link>
-          <Link to="/admissions" style={{ fontFamily:BODY, fontWeight:600, fontSize:14, background:"transparent", color:WHITE, padding:"16px 36px", borderRadius:8, textDecoration:"none", border:"2px solid rgba(255,255,255,.25)" }}>Apply for Admission →</Link>
+          <Link to="/contact" style={{ fontFamily:BODY, fontWeight:700, fontSize:14, background:GOLD, color:WHITE, padding:"16px clamp(20px,3.0vw,36px)", borderRadius:8, textDecoration:"none", letterSpacing:.5 }}>Get in Touch →</Link>
+          <Link to="/admissions" style={{ fontFamily:BODY, fontWeight:600, fontSize:14, background:"transparent", color:WHITE, padding:"16px clamp(20px,3.0vw,36px)", borderRadius:8, textDecoration:"none", border:"2px solid rgba(255,255,255,.25)" }}>Apply for Admission →</Link>
         </div>
       </div>
     </section>
@@ -364,7 +366,7 @@ function ContactCTA() {
 
 function Accred() {
   return (
-    <section style={{ background:WHITE, padding:"48px 40px", borderTop:`1px solid ${G100}`, borderBottom:`1px solid ${G100}` }}>
+    <section style={{ background:WHITE, padding:"clamp(28px,4.0vw,48px) clamp(20px,3.3vw,40px)", borderTop:`1px solid ${G100}`, borderBottom:`1px solid ${G100}` }}>
       <div style={{ maxWidth:1400, margin:"0 auto", textAlign:"center" }}>
         <span style={{ fontFamily:BODY, fontSize:11, fontWeight:700, color:G400, letterSpacing:3, textTransform:"uppercase", display:"block", marginBottom:24 }}>RECOGNISED BY</span>
         <div style={{ display:"flex", justifyContent:"center", flexWrap:"wrap", gap:20 }}>

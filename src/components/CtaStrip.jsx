@@ -8,7 +8,7 @@ export default function CtaStrip({ heading, accent, subtitle, buttonText, button
       background: `linear-gradient(135deg,${BLUE},${BLUE_DD})`,
       backgroundSize: "200% 200%",
       animation: "gradientDrift 18s ease infinite",
-      padding: "80px 40px", textAlign: "center",
+      padding: "clamp(44px,6.7vw,80px) clamp(20px,3.3vw,40px)", textAlign: "center",
       position: "relative", overflow: "hidden",
     }}>
       <div className="anim-float-slow" style={{ position: "absolute", left: -100, top: -100, width: 350, height: 350, borderRadius: "50%", background: "radial-gradient(circle,rgba(187,139,28,.12),transparent 70%)", filter: "blur(6px)" }} />
@@ -21,7 +21,7 @@ export default function CtaStrip({ heading, accent, subtitle, buttonText, button
         <Link to={buttonTo || "/admissions"} className="btn-shine lift" style={{
           fontFamily: BODY, fontWeight: 700, fontSize: 14,
           background: GOLD, color: WHITE,
-          padding: "16px 40px", borderRadius: 8,
+          padding: "16px clamp(20px,3.3vw,40px)", borderRadius: 8,
           textDecoration: "none", letterSpacing: 0.5,
           border: `2px solid ${GOLD}`,
           display: "inline-block",
