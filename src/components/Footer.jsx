@@ -20,7 +20,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-              <img src={logo} alt="CDS" style={{ height: 44, width: "auto" }} />
+              <img src={logo} alt="CDS" loading="lazy" decoding="async" style={{ height: 44, width: "auto" }} />
               <div>
                 <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 14, color: WHITE }}>Creators DigiTech School</div>
                 <div style={{ fontFamily: BODY, fontSize: 11, color: GOLD, letterSpacing: 1.5 }}>PORT HARCOURT, RIVERS STATE</div>

@@ -4,6 +4,7 @@ import { BLUE, BLUE_DD, GOLD, WHITE, G50, G100, G600, HEADING, BODY } from "../c
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "../constants/forms";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import { cld } from "../utils/img";
 
 const applySteps = [
   <>Request the application form — email <a href="mailto:admissions@creatorsdigitechschool.com" style={{ color: GOLD, fontWeight: 700, textDecoration: "none" }}>admissions@creatorsdigitechschool.com</a> or WhatsApp <a href="https://wa.me/2348169563758" target="_blank" rel="noopener noreferrer" style={{ color: GOLD, fontWeight: 700, textDecoration: "none" }}>08169563758</a>. We send it back immediately.</>,
@@ -181,7 +182,7 @@ function AdmissionsSplit() {
     <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", minHeight: 680 }} className="stGrid">
       {/* Left — full-bleed image */}
       <div style={{ position: "relative", minHeight: 620, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
-        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656379/ChatGPT_Image_Aug_1_2026_07_08_33_PM_lywpio.png" alt="Admissions at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} onError={e => e.target.style.display = "none"} />
+        <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656379/ChatGPT_Image_Aug_1_2026_07_08_33_PM_lywpio.png", 1200)} loading="lazy" decoding="async" alt="Admissions at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
       <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>

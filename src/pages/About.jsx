@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useInView } from "../hooks/useAnimations";
 import { BLUE, BLUE_D, BLUE_DD, GOLD, WHITE, G50, G100, G600, HEADING, BODY } from "../constants/theme";
 import PageHero from "../components/PageHero";
+import { cld } from "../utils/img";
 import CtaStrip from "../components/CtaStrip";
 import logo from "../assets/logo.jpeg";
 
@@ -32,7 +33,7 @@ function OurStory() {
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position:"relative", minHeight:480, background:G50, opacity:iv?1:0, transition:"opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656373/ChatGPT_Image_Aug_2_2026_07_37_36_AM_pszcja.png" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
+        <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656373/ChatGPT_Image_Aug_2_2026_07_37_36_AM_pszcja.png", 1200)} loading="lazy" decoding="async" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", display:"block" }} onError={e=>e.target.style.display="none"} />
       </div>
     </section>
   );

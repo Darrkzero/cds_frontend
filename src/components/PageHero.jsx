@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useInView } from "../hooks/useAnimations";
+import { cld } from "../utils/img";
 import { GOLD, WHITE, G50, G600, HEADING, BODY } from "../constants/theme";
 
 export default function PageHero({
@@ -56,7 +57,7 @@ export default function PageHero({
 
   return (
     <section ref={ref} className="pageHero" style={{ minHeight: minHeight || "min(720px, calc(100vh - 115px))" }}>
-      <img src={bgImage} alt={imageAlt} className="pageHeroImage" style={{ objectPosition: imagePosition }} />
+      <img src={cld(bgImage, 1920)} alt={imageAlt} className="pageHeroImage" fetchPriority="high" decoding="async" style={{ objectPosition: imagePosition }} />
       <div className="pageHeroOverlay" aria-hidden="true" />
 
       <div className="pageHeroContent">

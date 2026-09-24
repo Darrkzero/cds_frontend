@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useInView } from "../hooks/useAnimations";
 import { BLUE, BLUE_D, GOLD, WHITE, G50, G100, G600, HEADING, BODY } from "../constants/theme";
 import PageHero from "../components/PageHero";
+import { cld } from "../utils/img";
 import CtaStrip from "../components/CtaStrip";
 
 const tracks = [
@@ -62,7 +63,7 @@ function TrackCard({ t, index, iv }) {
       {/* card image */}
       <div style={{ height: 290, position: "relative", background: G100 }}>
         {!imgErr
-          ? <img src={t.img} alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.imgPosition || "center center", display: "block" }} />
+          ? <img src={cld(t.img, 900)} loading="lazy" decoding="async" alt={t.imgAlt} onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.imgPosition || "center center", display: "block" }} />
           : (
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, border: `2px dashed ${G100}` }}>
               <div style={{ fontFamily: BODY, fontSize: 12, color: G600, fontWeight: 600 }}>{t.title}</div>
@@ -114,7 +115,7 @@ function ClassroomSplit() {
       </div>
       {/* Right — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1) .2s" }}>
-        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656397/IMG_2810_z1f0ta.jpg" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
+        <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656397/IMG_2810_z1f0ta.jpg", 1200)} loading="lazy" decoding="async" alt="A lesson at Creators DigiTech School" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
     </section>
   );
@@ -135,7 +136,7 @@ function Curriculum() {
         {/* Photo banner */}
         <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "1448 / 1086", position: "relative", background: G50, opacity: iv ? 1 : 0, transform: iv ? "translateY(0)" : "translateY(20px)", transition: "all .7s cubic-bezier(.16,1,.3,1)" }}>
           {!imgErr
-            ? <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            ? <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656367/ChatGPT_Image_Aug_1_2026_06_55_43_PM_atwdub.png", 1600)} loading="lazy" decoding="async" alt="Technology lab at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             : null
           }
         </div>
@@ -150,7 +151,7 @@ function TechSplit() {
     <section ref={ref} style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", minHeight: 560 }} className="stGrid">
       {/* Left — full-bleed image */}
       <div style={{ position: "relative", minHeight: 480, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1)" }}>
-        <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656381/ChatGPT_Image_Aug_1_2026_02_12_16_PM_m8gqkb.png" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
+        <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656381/ChatGPT_Image_Aug_1_2026_02_12_16_PM_m8gqkb.png", 1200)} loading="lazy" decoding="async" alt="Technology and vocational sessions" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={e => e.target.style.display = "none"} />
       </div>
       {/* Right — text */}
       <div style={{ padding: "clamp(48px,15vh,128px) clamp(24px,8vw,72px)", display: "flex", flexDirection: "column", justifyContent: "center", background: WHITE, opacity: iv ? 1 : 0, transform: iv ? "translateX(0)" : "translateX(30px)", transition: "all .8s cubic-bezier(.16,1,.3,1) .2s" }}>

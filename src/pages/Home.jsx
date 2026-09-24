@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useInView, useStaggerInView, useCounter, useTypewriter, useTilt } from "../hooks/useAnimations";
 import { BLUE, BLUE_L, BLUE_D, BLUE_DD, GOLD, GOLD_L, GOLD_P, WHITE, G50, G100, G400, G600, HEADING, BODY } from "../constants/theme";
 import logo from "../assets/logo.jpeg";
+import { cld } from "../utils/img";
 
 function HeroImg() {
   const [err, setErr] = useState(false);
@@ -11,7 +12,7 @@ function HeroImg() {
       <div style={{ width:80, height:80, borderRadius:"50%", background:"rgba(255,255,255,.08)" }} />
     </div>
   );
-  return <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png" alt="Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", height:"100%", minHeight:480, objectFit:"cover", objectPosition:"center", borderRadius:20, display:"block" }} />;
+  return <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png", 1200)} alt="Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", height:"100%", minHeight:480, objectFit:"cover", objectPosition:"center", borderRadius:20, display:"block" }} />;
 }
 
 function Hero() {
@@ -28,7 +29,7 @@ function Hero() {
 
   return (
     <section ref={ref} style={{ position:"relative", minHeight:"calc(100vh - 120px)", maxHeight:960, background:`linear-gradient(135deg,${BLUE},${BLUE_D} 50%,${BLUE_DD})`, backgroundSize:"200% 200%", display:"flex", alignItems:"center", overflow:"hidden" }} className="anim-grad-bg">
-      <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png" alt="Creators DigiTech School" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", zIndex:0 }} />
+      <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656394/ChatGPT_Image_Aug_2_2026_08_29_03_AM_lwu40p.png", 1920)} alt="Creators DigiTech School" fetchPriority="high" decoding="async" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", zIndex:0 }} />
 
       {/* darkening overlay — light, even tint with a soft top vignette so copy stays legible without hiding the photo */}
       <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(7,16,48,.66) 0%,rgba(7,16,48,.50) 38%,rgba(7,16,48,.12) 68%,rgba(255,255,255,.05) 100%)", zIndex:1 }} />
@@ -102,7 +103,7 @@ function PillarImg({ src, alt, color, position }) {
       <div style={{ width:56, height:56, borderRadius:"50%", background:color, opacity:.25 }} />
     </div>
   );
-  return <img src={src} alt={alt} onError={() => setErr(true)} style={{ width:"100%", height:230, objectFit:"cover", objectPosition: position || "center", display:"block" }} />;
+  return <img src={cld(src, 800)} loading="lazy" decoding="async" alt={alt} onError={() => setErr(true)} style={{ width:"100%", height:230, objectFit:"cover", objectPosition: position || "center", display:"block" }} />;
 }
 
 function PillarCard({ p, style }) {
@@ -197,7 +198,7 @@ function DirectorWelcome() {
                 <span style={{ fontFamily: BODY, fontSize: 13, color: "rgba(255,255,255,.4)" }}>Director photo</span>
               </div>
             ) : (
-              <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1788617508/IMG-20260905-WA0003_yb6jds.jpg" alt="The Director" onError={() => setImgErr(true)} style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top", display: "block" }} />
+              <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1790249482/copy_of_img-20260905-wa0003_yb6jds.jpg", 900)} loading="lazy" decoding="async" alt="The Director" onError={() => setImgErr(true)} style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top", display: "block" }} />
             )}
             <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(10,30,66,.88))", padding: "clamp(33px,5.0vw,60px) clamp(17px,2.3vw,28px) 28px" }}>
               <p style={{ fontFamily: BODY, fontSize: 16, fontStyle: "italic", color: WHITE, marginBottom: 4 }}>The Director</p>
@@ -242,7 +243,7 @@ function TeachImg() {
       <div style={{ width:72, height:72, borderRadius:"50%", background:"rgba(255,255,255,.1)" }} />
     </div>
   );
-  return <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785656391/ChatGPT_Image_Aug_1_2026_07_11_05_PM_dufctd.png" alt="Teaching at Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", borderRadius:20, display:"block", boxShadow:"0 24px 64px rgba(10,30,66,.14)" }} />;
+  return <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785656391/ChatGPT_Image_Aug_1_2026_07_11_05_PM_dufctd.png", 1000)} loading="lazy" decoding="async" alt="Teaching at Creators DigiTech School" onError={() => setErr(true)} style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", borderRadius:20, display:"block", boxShadow:"0 24px 64px rgba(10,30,66,.14)" }} />;
 }
 
 function HowWeTeach() {
@@ -298,7 +299,7 @@ function LeadershipEnterprise() {
         {/* Photo banner */}
         <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "1672 / 941", marginBottom: 56, position: "relative", background: G50 }}>
           {!imgErr
-            ? <img src="https://res.cloudinary.com/fgf58lgk/image/upload/v1785849090/ChatGPT_Image_Aug_1_2026_02_05_07_PM_nlmgqd.png" alt="Leadership & Enterprise at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            ? <img src={cld("https://res.cloudinary.com/fgf58lgk/image/upload/v1785849090/ChatGPT_Image_Aug_1_2026_02_05_07_PM_nlmgqd.png", 1600)} loading="lazy" decoding="async" alt="Leadership & Enterprise at Creators DigiTech School" onError={() => setImgErr(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             : null
           }
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}`, pointerEvents: "none", opacity: imgErr ? 1 : 0 }}>

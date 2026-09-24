@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useInView } from "../hooks/useAnimations";
 import { BLUE, BLUE_D, GOLD, WHITE, G50, G100, G600, HEADING, BODY } from "../constants/theme";
 import PageHero from "../components/PageHero";
+import { cld } from "../utils/img";
 import CtaStrip from "../components/CtaStrip";
 
 const pillarsContent = [
@@ -82,7 +83,7 @@ function PillarCard({ p, index }) {
 
   const imagePanel = (
     <div style={{ position: "relative", minHeight: 500, background: G50, opacity: iv ? 1 : 0, transition: "opacity .8s cubic-bezier(.16,1,.3,1) .15s" }}>
-      {!imgErr && <img src={p.img} alt={p.title} onError={() => setImgErr(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: p.imgPosition || "center", display: "block" }} />}
+      {!imgErr && <img src={cld(p.img, 1200)} loading="lazy" decoding="async" alt={p.title} onError={() => setImgErr(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: p.imgPosition || "center", display: "block" }} />}
       {imgErr && (
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: `2px dashed ${G100}` }}>
           <div style={{ fontFamily: BODY, fontSize: 13, color: G600, fontWeight: 600 }}>{p.title}</div>
